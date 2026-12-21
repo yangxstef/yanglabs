@@ -51,9 +51,10 @@ nav a.cta:hover{background:var(--pink)}
 .hi{margin-bottom:clamp(8px,1.6vh,18px)}
 .hi{display:inline-flex;align-items:center;gap:10px;background:var(--pink);color:var(--deep);font-weight:700;padding:4px 16px 4px 4px;border-radius:999px;font-size:15px}
 .hi img{width:36px;height:36px;border-radius:50%;object-fit:cover;display:block}
-.about{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(24px,5vw,72px);align-items:center}
+.about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:clamp(24px,5vw,72px);align-items:center}
 @media(max-width:720px){.about{grid-template-columns:minmax(0,1fr)}}
-.about img{width:100%;max-width:440px;aspect-ratio:4/5;object-fit:cover;border-radius:24px;display:block;box-shadow:16px 16px 0 var(--pink)}
+.about img{height:min(560px,calc(100svh - 64px - 140px));width:auto;max-width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 20%;border-radius:24px;display:block;justify-self:end;box-shadow:16px 16px 0 var(--pink)}
+@media(max-width:720px){.about img{height:auto;width:100%;max-height:70svh;justify-self:start}}
 .about .lead{margin-bottom:16px}
 .btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:clamp(14px,2.6vh,26px)}
 .btn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:12px;font-weight:700;text-decoration:none;border:2px solid #fff}
