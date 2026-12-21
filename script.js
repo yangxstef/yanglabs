@@ -133,7 +133,7 @@ const RO = {
 "Message on WhatsApp": "Scrie-mi pe WhatsApp",
 "Send an email": "Trimite un email",
 "Work": "Proiecte",
-"About": "Despre",
+"About me": "Despre mine",
 "How I work": "Cum lucrez",
 "Services": "Servicii",
 "Get in touch": "Contactează-mă",
