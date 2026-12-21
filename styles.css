@@ -262,9 +262,9 @@ main.first>section:first-child{border-top:0}
 .cs{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:20px 48px}
 .cs h2{font-size:clamp(24px,2.6vw,32px)}
 .cs p{margin:0 0 14px;max-width:640px}
-.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:20px 32px;margin:0;padding:0;list-style:none}
-.facts li{border-top:1px solid var(--line);padding-top:12px}
-.facts b{display:block;font-size:14px;color:var(--mute);font-weight:500}
+.cfacts{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:20px 32px;margin:0;padding:0;list-style:none}
+.cfacts li{border-top:1px solid var(--line);padding-top:12px}
+.cfacts b{display:block;font-size:14px;color:var(--mute);font-weight:500}
 .feats{margin:0;padding:0;list-style:none;display:grid;gap:0}
 .feats li{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:8px 32px;padding:16px 0;border-top:1px solid var(--line)}
 .feats li:last-child{border-bottom:1px solid var(--line)}
@@ -276,7 +276,7 @@ main.first>section:first-child{border-top:0}
 @media(max-width:560px){.feats li{grid-template-columns:1fr}}
 .shots{display:grid;grid-template-columns:minmax(0,2.6fr) minmax(0,1fr);gap:20px;align-items:start}
 @media(max-width:620px){.shots{grid-template-columns:1fr}.shots .shot:last-child{max-width:300px}}
-.facts .visit{margin:0;padding:0;font-size:17px}
+.cfacts .visit{margin:0;padding:0;font-size:17px}
 .proj .pic img{display:block;width:100%;height:auto}
 .about h1{font-size:clamp(34px,4.4vw,54px);margin-bottom:14px}
 .contact h1{font-size:clamp(34px,4.4vw,54px);margin-bottom:14px}
@@ -288,3 +288,17 @@ main.first>section:first-child{border-top:0}
 .proj .pl .arr{display:inline-block;color:var(--mute);transition:transform .2s,color .2s}
 .proj .pl:hover .arr,.proj .pl:focus-visible .arr{transform:translateX(4px);color:var(--accent)}
 .proj .pl:hover .pic{border-color:#3a404e}
+/* Client review: highlighted panel */
+.rq{position:relative;max-width:960px;background:var(--fill);border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:var(--r);padding:clamp(28px,4.5vw,56px) clamp(22px,4.5vw,60px)}
+.rq::before{content:"\201C";position:absolute;top:clamp(4px,1vw,14px);right:clamp(16px,3vw,40px);font:700 clamp(96px,12vw,160px)/1 var(--fd);color:var(--accent);opacity:.9;pointer-events:none}
+.rq-l{margin:0 0 18px;font-size:14px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+.rq blockquote p{position:relative;color:var(--ink)}
+.rq figcaption{border-left:0;padding-left:0;flex-direction:row;align-items:center;gap:14px}
+.rq figcaption::before{content:"";width:28px;height:2px;background:var(--accent);flex:none}
+.rq figcaption>div{display:flex;flex-direction:column;gap:2px}
+/* Hero on phones: more air between text, buttons, facts and the illustration */
+@media(max-width:820px){
+ .hero .btns{margin-top:28px}
+ .hero .facts{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:32px;padding-top:20px;border-top:1px solid var(--line)}
+ .hero .wrap{gap:48px}
+}

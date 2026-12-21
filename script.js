@@ -213,6 +213,7 @@ if (!document.getElementById('contact')) {
 
 // English / Romanian switch
 const RO = {
+"Client review": "Recenzie de la un client",
 "Website for two sea-view holiday apartments in Costinești.": "Site pentru două apartamente de vacanță cu vedere la mare în Costinești.",
 "Calendar sync with Airbnb and Booking.com": "Sincronizare calendar cu Airbnb și Booking.com",
 "Your availability calendar stays in sync with Airbnb and Booking.com, so guests see the real free days on your site.": "Calendarul de disponibilitate rămâne sincronizat cu Airbnb și Booking.com, așa că oaspeții văd pe site zilele libere reale.",
