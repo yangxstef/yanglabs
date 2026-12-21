@@ -57,11 +57,7 @@ const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
   [['  <h1>', T], ['Your business', X], ['</h1>', T]],
   [['  <p>', T], ['Book your stay today', X], ['</p>', T]],
   [['  <a ', T], ['href', A], ['=', X], ['"#book"', S], ['>', T], ['Book now', X], ['</a>', T]],
-  [['</header>', T]],
-  [['<form ', T], ['id', A], ['=', X], ['"booking"', S], ['>', T]],
-  [['  <input ', T], ['type', A], ['=', X], ['"date"', S], ['>', T]],
-  [['  <button>', T], ['Request', X], ['</button>', T]],
-  [['</form>', T]]
+  [['</header>', T]]
  ];
  const esc = t => t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/ /g, '\u00a0');
  const lens = L.map(l => l.reduce((a, s) => a + s[0].length, 0));
@@ -90,8 +86,8 @@ const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
    if (wait > 0) { wait--; if (!wait) { toast.classList.remove('on'); n = 0; } return; }
    n++;
    render(n);
-   if (n >= total) { toast.classList.add('on'); wait = 60; }
-  }, 55);
+   if (n >= total) { toast.classList.add('on'); wait = 70; }
+  }, 30);
  }
 }
 
