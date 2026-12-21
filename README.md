@@ -23,5 +23,4 @@ npm run dev
 `npm run build` makes a ready-to-upload copy in `dist/`, and `npm run preview` serves that copy.
 
 ## Still to fill in
-- Real email and phone in the contact section (`index.html`, search for `example.com`)
 - Projects: edit the `projects` array in `script.js`
