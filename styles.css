@@ -165,6 +165,9 @@ nav a.l.on:not(.cta){font-weight:700;color:#fff}
 @media(min-width:861px){nav a.l.on:not(.cta){background-size:calc(100% - 24px) 3px}}
 nav a.cta.on{background:var(--pink);color:#111326}
 @media(max-width:860px){.menu a.l.on:not(.cta){background:rgba(255,255,255,.14);box-shadow:inset 4px 0 0 var(--pink)}}
+.logo{display:flex;align-items:center;flex:none;padding:4px 0;margin-right:auto}
+.logo img{height:38px;width:auto;display:block;transition:transform .2s}
+.logo:hover img{transform:scale(1.06)}
 /* hero */
 .hero{background:var(--blue);color:#fff;overflow-x:clip;min-height:calc(100svh - 64px);display:flex;flex-direction:column;justify-content:center;padding-block:clamp(16px,3vh,40px)}
 .hero>.wrap{width:100%}

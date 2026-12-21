@@ -235,6 +235,7 @@ document.getElementById('yr').textContent = new Date().getFullYear();
 
 // English / Romanian switch
 const RO = {
+"YangLabs home": "YangLabs, pagina principală",
 "Bucharest, Romania": "București, România",
 "See it live": "Vezi site-ul live",
 "Privacy policy": "Politica de confidențialitate",
