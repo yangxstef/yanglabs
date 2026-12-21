@@ -129,6 +129,12 @@ addEventListener('resize', () => { const w = cv.parentElement.clientWidth + 'x' 
 (document.fonts ? document.fonts.load('800 100px Archivo') : Promise.resolve()).catch(() => {}).then(() => ro.observe(cv.parentElement));
 // English / Romanian switch
 const RO = {
+"Prices": "Prețuri",
+"Clear prices, agreed before any work starts.": "Prețuri clare, stabilite înainte să înceapă lucrul.",
+"Simple web development": "Dezvoltare web simplă",
+"starts from": "începând de la",
+"The final price depends on what your site needs. Tell me about your project and I'll send you an exact quote.": "Prețul final depinde de ce are nevoie site-ul tău. Spune-mi despre proiectul tău și îți trimit o ofertă exactă.",
+"Get a quote": "Cere o ofertă",
 "Call me": "Sună-mă",
 "Message on WhatsApp": "Scrie-mi pe WhatsApp",
 "Send an email": "Trimite un email",
