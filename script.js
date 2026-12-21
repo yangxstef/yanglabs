@@ -95,6 +95,7 @@ function build() {
  last = -1; draw();
 }
 function draw() {
+ if (!img) return;
  const range = Math.max(H * 1.4, 320);
  const p = Math.min(Math.max(scrollY / range, 0), 1.2);
  if (p === last) return; last = p;
@@ -149,7 +150,7 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
  }
  // Gentle fade-up for blocks as they scroll into view
  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), {threshold: .12});
- document.querySelectorAll('.proj, .qs details, .fq>div:first-child, .about img, .about>div, .svc li, .svc>div, .price, .pr>div:first-child, .contact .card, .contact .wrap>div:first-child, #work h2, #work .lead').forEach((el, k) => {
+ document.querySelectorAll('.proj, .rq, .qs details, .fq>div:first-child, .about img, .about>div, .svc li, .svc>div, .price, .pr>div:first-child, .contact .card, .contact .wrap>div:first-child, #work h2, #work .lead').forEach((el, k) => {
   el.classList.add('rv'); el.style.transitionDelay = (k % 3) * 0.08 + 's'; io.observe(el);
  });
 }
@@ -170,6 +171,8 @@ document.getElementById('yr').textContent = new Date().getFullYear();
 
 // English / Romanian switch
 const RO = {
+"“Stefan built the website for our holiday apartments, evanbythesea.ro, and I couldn't be happier. He listened to what we needed, explained everything simply, and the site was ready quickly. It looks beautiful on phones, and guests can find us and get in touch easily. I recommend him to any small business.”": "„Stefan a făcut site-ul pentru apartamentele noastre de vacanță, evanbythesea.ro, și nu puteam fi mai mulțumită. A ascultat ce aveam nevoie, ne-a explicat totul simplu, iar site-ul a fost gata repede. Arată superb pe telefon, iar oaspeții ne găsesc și ne contactează ușor. Îl recomand oricărei afaceri mici.”",
+"Holiday apartments, Costinești": "Apartamente de vacanță, Costinești",
 "Like what you see?": "Îți place ce vezi?",
 "Let's build yours": "Hai să-l construim pe al tău",
 "Works on phones first": "Gândit întâi pentru telefon",
