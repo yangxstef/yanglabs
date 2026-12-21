@@ -1,7 +1,7 @@
 const svgPos = `<svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="320" height="200" fill="#12151c"/><rect x="20" y="20" width="280" height="180" rx="8" fill="#171a22" stroke="#262b36"/><circle cx="36" cy="34" r="3" fill="#3a404e"/><circle cx="47" cy="34" r="3" fill="#3a404e"/><circle cx="58" cy="34" r="3" fill="#3a404e"/><rect x="74" y="27" width="150" height="14" rx="4" fill="#0f1218"/><text x="82" y="37.5" font-family="ui-monospace,Consolas,monospace" font-size="9" fill="#9aa0b2">guesthouse-proposal</text><rect x="36" y="56" width="124" height="74" rx="4" fill="#232733"/><rect x="172" y="60" width="110" height="10" rx="3" fill="#2c3240"/><rect x="172" y="78" width="90" height="7" rx="3" fill="#262b36"/><rect x="172" y="91" width="100" height="7" rx="3" fill="#262b36"/><rect x="172" y="110" width="56" height="18" rx="4" fill="#3a404e"/><rect x="36" y="144" width="74" height="40" rx="4" fill="#20242e"/><rect x="122" y="144" width="74" height="40" rx="4" fill="#20242e"/><rect x="208" y="144" width="74" height="40" rx="4" fill="#20242e"/></svg>`;
 
 const projects = [
- {pic:`<img src="/images/work/evan-desktop-720.webp" srcset="/images/work/evan-desktop-720.webp 720w, /images/work/evan-desktop.webp 1200w" sizes="(max-width: 820px) 92vw, 680px" alt="The evanbythesea.ro home page" width="1200" height="750" loading="lazy" decoding="async">`, t:"Evan by the Sea", d:"Website for two sea-view holiday apartments in Costinești: apartment pages, free dates, guest reviews and direct contact by WhatsApp, phone or email.", tags:["Website","Rentals","Costinești"], link:"https://evanbythesea.ro", host:"evanbythesea.ro", story:"/work/evanbythesea/"},
+ {pic:`<img src="/images/work/evan-desktop-720.webp" srcset="/images/work/evan-desktop-720.webp 720w, /images/work/evan-desktop.webp 1200w" sizes="(max-width: 820px) 92vw, 680px" alt="The evanbythesea.ro home page" width="1200" height="750" loading="lazy" decoding="async">`, t:"Evan by the Sea", d:"Website for two sea-view holiday apartments in Costinești: apartment pages, free dates synced with Airbnb and Booking.com, guest reviews and direct contact by WhatsApp, phone or email.", tags:["Website","Rentals","Costinești"], link:"https://evanbythesea.ro", host:"evanbythesea.ro", story:"/work/evanbythesea/"},
  {pic:svgPos, t:"Guesthouse website proposals", d:"Design mockups for guesthouse owners, so they can see what their own site would look like before any code is written.", tags:["Design","Accommodation"]}
 ];
 const projEl = document.getElementById('projects');
@@ -45,6 +45,7 @@ const svc = [
  ["Business websites","A clear site with your services, prices, photos and contact, built to load fast."],
  ["Booking request forms","Guests send their dates and details through your site, and the request arrives in your email."],
  ["Rental and accommodation sites","Room pages, photo galleries and booking requests in one place."],
+ ["Calendar sync with Airbnb and Booking.com","Your availability calendar stays in sync with Airbnb and Booking.com, so guests see the real free days on your site."],
  ["Redesigns","I rebuild old or slow sites so they work on phones and load quickly."],
  ["Care after launch","Updates, new pages and small fixes when you need them."]
 ];
@@ -209,7 +210,21 @@ if (!document.getElementById('contact')) {
 
 // English / Romanian switch
 const RO = {
-"Website for two sea-view holiday apartments in Costinești: apartment pages, free dates, guest reviews and direct contact by WhatsApp, phone or email.": "Site pentru două apartamente de vacanță cu vedere la mare în Costinești: pagini pentru apartamente, zile libere, recenzii de la oaspeți și contact direct pe WhatsApp, telefon sau email.",
+"Website for two sea-view holiday apartments in Costinești: apartment pages, free dates synced with Airbnb and Booking.com, guest reviews and direct contact by WhatsApp, phone or email.": "Site pentru două apartamente de vacanță cu vedere la mare în Costinești: pagini pentru apartamente, zile libere sincronizate cu Airbnb și Booking.com, recenzii de la oaspeți și contact direct pe WhatsApp, telefon sau email.",
+"Calendar sync with Airbnb and Booking.com": "Sincronizare calendar cu Airbnb și Booking.com",
+"Your availability calendar stays in sync with Airbnb and Booking.com, so guests see the real free days on your site.": "Calendarul de disponibilitate rămâne sincronizat cu Airbnb și Booking.com, așa că oaspeții văd pe site zilele libere reale.",
+"Each apartment has its own page with photos, size, beds and the full list of what's in it. An availability page shows the free days for each apartment, synced with the Airbnb and Booking.com calendars, and every page ends with a way to call, write on WhatsApp or send an email.": "Fiecare apartament are pagina lui, cu poze, suprafață, paturi și lista completă cu ce găsești în el. O pagină de disponibilitate arată zilele libere pentru fiecare apartament, sincronizate cu calendarele Airbnb și Booking.com, iar fiecare pagină se termină cu un mod de a suna, a scrie pe WhatsApp sau a trimite un email.",
+"Calendar sync": "Sincronizare calendar",
+"The free days for Voyage and Escape stay in sync with Airbnb and Booking.com, so guests see the same dates everywhere.": "Zilele libere pentru Voyage și Escape rămân sincronizate cu Airbnb și Booking.com, așa că oaspeții văd aceleași date peste tot.",
+"The apartments": "Apartamentele",
+"Photos from Voyage and Escape, as guests see them on the site.": "Poze din Voyage și Escape, așa cum le văd oaspeții pe site.",
+"Sunrise over the Black Sea, seen from the apartment": "Răsărit la Marea Neagră, văzut din apartament",
+"Living room of Voyage with the balcony and the sea behind it": "Livingul din Voyage, cu balconul și marea în spate",
+"The canopy bed in Escape": "Patul cu baldachin din Escape",
+"Living and dining area in Voyage": "Zona de living și de masă din Voyage",
+"Kitchen and living area in Escape": "Bucătăria și livingul din Escape",
+"The Costinești shipwreck and the beach": "Epava din Costinești și plaja",
+"Website for two sea-view holiday apartments in Costinești: apartment pages, free dates synced with Airbnb and Booking.com, guest reviews and direct contact by WhatsApp, phone or email.": "Site pentru două apartamente de vacanță cu vedere la mare în Costinești: pagini pentru apartamente, zile libere, recenzii de la oaspeți și contact direct pe WhatsApp, telefon sau email.",
 "The evanbythesea.ro home page": "Pagina principală evanbythesea.ro",
 "Read the project story": "Citește povestea proiectului",
 "Want to see how a project goes?": "Vrei să vezi cum decurge un proiect?",
@@ -239,12 +254,10 @@ const RO = {
 "The owners wanted a site of their own, where guests can see the apartments, check the free dates and get in touch with them directly.": "Proprietarii și-au dorit un site propriu, unde oaspeții să vadă apartamentele, să verifice zilele libere și să îi contacteze direct.",
 "What I built": "Ce am construit",
 "A site in Romanian and English that works as well on a phone as on a laptop.": "Un site în română și engleză care merge la fel de bine pe telefon ca pe laptop.",
-"Each apartment has its own page with photos, size, beds and the full list of what's in it. An availability page shows the free days for each apartment, and every page ends with a way to call, write on WhatsApp or send an email.": "Fiecare apartament are pagina lui, cu poze, suprafață, paturi și lista completă cu ce găsești în el. O pagină de disponibilitate arată zilele libere pentru fiecare apartament, iar fiecare pagină se termină cu un mod de a suna, a scrie pe WhatsApp sau a trimite un email.",
 "What's on the site": "Ce găsești pe site",
 "Apartment pages": "Pagini pentru apartamente",
 "Photos, 47 m², up to 4 guests, the beds and the full list of amenities.": "Poze, 47 m², până la 4 oaspeți, paturile și lista completă de dotări.",
 "Availability": "Disponibilitate",
-"The free days for Voyage and Escape, one click from each apartment.": "Zilele libere pentru Voyage și Escape, la un click de fiecare apartament.",
 "Guest reviews": "Recenzii de la oaspeți",
 "Reviews from Airbnb guests, with their name, the apartment and the month of their stay.": "Recenzii de la oaspeți de pe Airbnb, cu numele lor, apartamentul și luna sejurului.",
 "Things to do": "Ce poți face",
