@@ -145,6 +145,12 @@ footer a{color:#fff;display:inline-block;padding:8px 2px}
 .btn:hover::after,.cb:hover::after{transform:translateX(120%);transition:transform .6s ease}
 @media(min-width:861px){nav a.l:not(.cta){background:linear-gradient(var(--pink),var(--pink)) no-repeat 50% calc(100% - 4px)/0 2px;transition:background-size .25s}
 nav a.l:not(.cta):hover{background-size:calc(100% - 24px) 2px}}
+.privacy:not(:target){display:none}
+.pv{max-width:760px}
+.pv h3{font-size:20px;margin:22px 0 6px}
+.pv p{color:var(--mute)}
+.pv .upd{font-size:15px}
+.pv .btn.p{margin-top:18px;background:var(--blue);color:#fff;border-color:var(--blue)}
 /* hero */
 .hero{background:var(--blue);color:#fff;overflow-x:clip;min-height:calc(100svh - 64px);display:flex;flex-direction:column;justify-content:center;padding-block:clamp(16px,3vh,40px)}
 .hero>.wrap{width:100%}

@@ -212,6 +212,23 @@ document.getElementById('yr').textContent = new Date().getFullYear();
 
 // English / Romanian switch
 const RO = {
+"Privacy policy": "Politica de confidențialitate",
+"Last updated: 21 December 2026": "Ultima actualizare: 21 decembrie 2026",
+"Who handles your data": "Cine se ocupă de datele tale",
+"Stefan, who runs yanglabs. You can reach me at contact@yanglabs.ro or 0799 029 358.": "Stefan, care conduce yanglabs. Mă poți contacta la contact@yanglabs.ro sau 0799 029 358.",
+"What I collect": "Ce date colectez",
+"Only what you send me yourself when you call, write on WhatsApp or send an email: your name, phone number, email address and what you tell me about your project.": "Doar ce îmi trimiți chiar tu când mă suni, îmi scrii pe WhatsApp sau trimiți un email: numele, numărul de telefon, adresa de email și ce îmi spui despre proiectul tău.",
+"Why I use it": "De ce le folosesc",
+"To reply to you, send you a quote and, if we work together, build your website. The legal basis is taking steps at your request before a contract (GDPR art. 6(1)(b)).": "Ca să îți răspund, să îți trimit o ofertă și, dacă lucrăm împreună, să îți fac site-ul. Temeiul legal este efectuarea de demersuri la cererea ta înainte de încheierea unui contract (GDPR art. 6 alin. (1) lit. b)).",
+"How long I keep it": "Cât timp le păstrez",
+"If we don't start a project, I delete your messages and details within 12 months of our last contact. If we work together, I keep them for as long as the project and the law require.": "Dacă nu începem un proiect, îți șterg mesajele și datele în cel mult 12 luni de la ultimul contact. Dacă lucrăm împreună, le păstrez cât timp o cer proiectul și legea.",
+"Who else sees it": "Cine mai are acces",
+"I don't sell or share your data. Messages reach me through the services you choose: WhatsApp (Meta), email (Cloudflare email forwarding and Gmail) and your phone operator. The site is hosted on Cloudflare.": "Nu vând și nu dau nimănui datele tale. Mesajele ajung la mine prin serviciile pe care le alegi: WhatsApp (Meta), email (redirecționare email Cloudflare și Gmail) și operatorul tău de telefonie. Site-ul este găzduit pe Cloudflare.",
+"Cookies and tracking": "Cookie-uri și urmărire",
+"This site uses no cookies, no analytics and no tracking. It only saves your language choice (English or Romanian) in your own browser.": "Acest site nu folosește cookie-uri, analiză de trafic sau urmărire. Salvează doar limba aleasă (engleză sau română) în browserul tău.",
+"Your rights": "Drepturile tale",
+"You can ask me to see, correct or delete your data, to limit how I use it, or to object to it, by writing to contact@yanglabs.ro. If you think I've handled your data wrongly, you can complain to ANSPDCP, the Romanian data protection authority, at dataprotection.ro.": "Îmi poți cere să vezi, să corectezi sau să ștergi datele tale, să limitez folosirea lor sau te poți opune, scriindu-mi la contact@yanglabs.ro. Dacă crezi că am folosit greșit datele tale, poți depune o plângere la ANSPDCP, autoritatea română pentru protecția datelor, pe dataprotection.ro.",
+"Close": "Închide",
 "The Lab": "Laboratorul",
 "“Stefan built the website for our holiday apartments, evanbythesea.ro, and I couldn't be happier. He listened to what we needed, explained everything simply, and the site was ready quickly. It looks beautiful on phones, and guests can find us and get in touch easily. I recommend him to any small business.”": "„Stefan a făcut site-ul pentru apartamentele noastre de vacanță, evanbythesea.ro, și nu puteam fi mai mulțumită. A ascultat ce aveam nevoie, ne-a explicat totul simplu, iar site-ul a fost gata repede. Arată superb pe telefon, iar oaspeții ne găsesc și ne contactează ușor. Îl recomand oricărei afaceri mici.”",
 "Holiday apartments, Costinești": "Apartamente de vacanță, Costinești",
