@@ -13,7 +13,30 @@ const steps = [
  ["Build","I code it, connect bookings, forms and payments, and test it on real phones."],
  ["Launch","Your site goes live on your domain, and I stay around for changes and fixes."]
 ];
-document.getElementById('steps').innerHTML = steps.map((s,i)=>`<div class="step"><span class="n">${i+1}</span><b>${s[0]}</b><p>${s[1]}</p></div>`).join('');
+document.getElementById('steps').innerHTML = steps.map((s,i)=>`<li><button class="step" type="button" data-i="${i}"><span class="n">${i+1}</span><b>${s[0]}</b><p>${s[1]}</p></button></li>`).join('');
+
+// How I work: one screen per step, highlight follows the scroll
+const track = document.getElementById('howTrack');
+const stepBtns = [...document.querySelectorAll('.step')], exs = [...document.querySelectorAll('.exi')];
+let cur = -1;
+function setStep(i) {
+ if (i === cur) return; cur = i;
+ stepBtns.forEach((b, k) => { b.classList.toggle('on', k === i); b.setAttribute('aria-current', k === i ? 'step' : 'false'); });
+ exs.forEach((e, k) => e.classList.toggle('on', k === i));
+}
+function howScroll() {
+ const r = track.getBoundingClientRect(), span = r.height - (innerHeight - 64);
+ const p = Math.min(Math.max(-r.top / Math.max(span, 1), 0), 0.9999);
+ setStep(Math.floor(p * steps.length));
+}
+stepBtns.forEach(b => b.addEventListener('click', () => {
+ const r = track.getBoundingClientRect(), span = r.height - (innerHeight - 64);
+ const top = scrollY + r.top + ((+b.dataset.i + 0.5) / steps.length) * span;
+ scrollTo({top, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'});
+}));
+addEventListener('scroll', howScroll, {passive: true});
+addEventListener('resize', howScroll);
+howScroll();
 
 const svc = [
  ["Business websites","A clear site with your services, prices, photos and contact, built to load fast."],
@@ -56,7 +79,8 @@ function build() {
  const w = g.measureText('YangLabs').width;
  if (w > box) { g.font = `800 ${fs * box / w}px Archivo, system-ui, sans-serif`; }
  g.letterSpacing = '-0.02em';
- g.fillText('YangLabs', PAD, PADY + fs * 0.78);
+ const tw = Math.min(w, box), tx = innerWidth <= 720 ? PAD + (box - tw) / 2 : PAD;
+ g.fillText('YangLabs', tx, PADY + fs * 0.78);
  img = o;
  const d = g.getImageData(0, 0, o.width, o.height).data, st = 3, ow = o.width;
  parts = [];
@@ -103,3 +127,127 @@ let lastW = 0;
 const ro = new ResizeObserver(() => { const w = cv.parentElement.clientWidth + 'x' + innerHeight; if (w !== lastW) { lastW = w; build(); } });
 addEventListener('resize', () => { const w = cv.parentElement.clientWidth + 'x' + innerHeight; if (w !== lastW) { lastW = w; build(); } });
 (document.fonts ? document.fonts.load('800 100px Archivo') : Promise.resolve()).catch(() => {}).then(() => ro.observe(cv.parentElement));
+// English / Romanian switch
+const RO = {
+"Work": "Proiecte",
+"About": "Despre",
+"How I work": "Cum lucrez",
+"Services": "Servicii",
+"Get in touch": "Contactează-mă",
+"Hi, I'm Stefan": "Salut, sunt Stefan",
+"I build websites for small businesses.": "Construiesc site-uri pentru afaceri mici.",
+"I design and code fast, clear sites that help people find you, trust you and book you. I run": "Proiectez și programez site-uri rapide și clare, care îi ajută pe oameni să te găsească, să aibă încredere în tine și să rezerve la tine. Conduc",
+", my web studio, and I work directly with owners from the first sketch to launch day.": ", studioul meu web, și lucrez direct cu proprietarii, de la prima schiță până în ziua lansării.",
+"See my work": "Vezi proiectele",
+"Start a project": "Începe un proiect",
+"Websites": "Site-uri",
+"for shops, salons, rentals": "pentru magazine, saloane, cazări",
+"Online booking": "Rezervări online",
+"right on your website": "direct pe site-ul tău",
+"English & Romanian": "Engleză și română",
+"sites in both": "site-uri în ambele limbi",
+"a booking site, live": "un site de rezervări, live",
+"where the sites get made": "unde se fac site-urile",
+"Recent work": "Proiecte recente",
+"A few things I've designed and built lately, from rental booking sites to design proposals.": "Câteva lucruri pe care le-am proiectat și construit recent, de la site-uri de rezervări pentru cazări la propuneri de design.",
+"Holiday apartment sites": "Site-uri pentru apartamente de vacanță",
+"Booking websites for short-stay apartments: photo galleries, room pages, availability and a simple request-to-book flow that works on any phone.": "Site-uri de rezervări pentru apartamente în regim hotelier: galerii foto, pagini pentru camere, disponibilitate și o cerere de rezervare simplă, care merge pe orice telefon.",
+"Website": "Site",
+"Rentals": "Închirieri",
+"Mobile first": "Gândit pentru mobil",
+"Accommodation": "Cazare",
+"Website offers for guesthouses": "Oferte de site-uri pentru pensiuni",
+"Designs pitching ready-made booking sites to accommodation owners, showing what their own site could look like before any code is written.": "Machete care le arată proprietarilor de cazări site-uri de rezervări gata făcute, ca să vadă cum ar arăta site-ul lor înainte să se scrie vreo linie de cod.",
+"The person behind yanglabs": "Omul din spatele yanglabs",
+"I'm Stefan. When you work with yanglabs, you work with me: I'm the one who listens to what your business needs, designs the pages and writes the code.": "Sunt Stefan. Când lucrezi cu yanglabs, lucrezi cu mine: eu ascult de ce are nevoie afacerea ta, proiectez paginile și scriu codul.",
+"I like building sites for small businesses because the result is easy to see. A clear page, good photos and a simple way to get in touch mean more customers find you and book with you.": "Îmi place să fac site-uri pentru afaceri mici pentru că rezultatul se vede imediat. O pagină clară, poze bune și un mod simplu de a lua legătura înseamnă mai mulți clienți care te găsesc și rezervă la tine.",
+"I build sites in English and Romanian, and I keep things simple to explain, simple to update and quick to load.": "Fac site-uri în engleză și română și păstrez totul simplu de explicat, simplu de actualizat și rapid la încărcare.",
+"You talk to me the whole way through. No account managers, no hand-offs. Scroll to walk through a project.": "Vorbești cu mine de la început până la sfârșit, fără intermediari. Derulează ca să vezi cum decurge un proiect.",
+"Talk": "Discuție",
+"We go through your business, your customers and what the site has to do. Free, no strings.": "Vorbim despre afacerea ta, clienții tăi și ce trebuie să facă site-ul. Gratuit, fără obligații.",
+"I mock up the main pages so you can see and click the site before anything is built.": "Fac macheta paginilor principale, ca să poți vedea și da click prin site înainte să fie construit.",
+"Build": "Execuție",
+"I code it, connect bookings, forms and payments, and test it on real phones.": "Îl programez, conectez rezervările, formularele și plățile și îl testez pe telefoane reale.",
+"Launch": "Lansare",
+"Your site goes live on your domain, and I stay around for changes and fixes.": "Site-ul tău intră online pe domeniul tău, iar eu rămân alături pentru modificări și reparații.",
+"Tell me about your business. Who are your customers?": "Povestește-mi despre afacerea ta. Cine sunt clienții tăi?",
+"A small guesthouse. Mostly couples on weekend trips.": "O pensiune mică. Mai ales cupluri, în excursii de weekend.",
+"What should the site do for you?": "Ce ar trebui să facă site-ul pentru tine?",
+"Show the rooms and get booking requests without phone calls.": "Să arate camerele și să primesc cereri de rezervare fără telefoane.",
+"Project brief": "Brief de proiect",
+"4 pages: home, rooms, location, contact. Booking request form. Romanian and English. Launch in 3 weeks.": "4 pagini: acasă, camere, locație, contact. Formular de cerere de rezervare. Română și engleză. Lansare în 3 săptămâni.",
+"Example: the first call, turned into a one-page brief.": "Exemplu: prima discuție, transformată într-un brief de o pagină.",
+"Home": "Acasă",
+"Rooms": "Camere",
+"Clickable mock-up": "Machetă pe care poți da click",
+"Your feedback in one round": "Feedbackul tău într-o singură rundă",
+"Example: page sketches you can click through before any code.": "Exemplu: schițe de pagini prin care poți da click înainte de orice cod.",
+"Tested on real phones": "Testat pe telefoane reale",
+"Fast to load": "Se încarcă rapid",
+"Forms connected": "Formulare conectate",
+"Example: the booking form, built and checked on a phone.": "Exemplu: formularul de rezervare, construit și verificat pe telefon.",
+"Your site is online": "Site-ul tău e online",
+"Customers can find you and book today.": "Clienții te pot găsi și pot rezerva chiar de azi.",
+"Domain and HTTPS set up": "Domeniu și HTTPS configurate",
+"Shows up on Google": "Apare pe Google",
+"Contact form tested": "Formular de contact testat",
+"Changes whenever you need": "Modificări oricând ai nevoie",
+"Example: launch day checklist.": "Exemplu: lista de verificare din ziua lansării.",
+"What I can build for you": "Ce pot construi pentru tine",
+"Most of my clients are small businesses that need a site that looks good, loads fast and actually brings in bookings or messages.": "Majoritatea clienților mei sunt afaceri mici care au nevoie de un site care arată bine, se încarcă repede și chiar aduce rezervări sau mesaje.",
+"Every site I hand over works on phones first, is easy for you to update, and is set up so Google can find it.": "Fiecare site pe care îl predau e gândit întâi pentru telefon, e ușor de actualizat și e pregătit ca Google să-l găsească.",
+"Business websites": "Site-uri de prezentare",
+"A clear site with your services, prices, photos and contact, built to load fast.": "Un site clar, cu serviciile, prețurile, pozele și datele tale de contact, făcut să se încarce repede.",
+"Online booking on your site": "Rezervări online pe site-ul tău",
+"Customers pick a service, a day and a time on your website. Fewer calls, fewer no-shows.": "Clienții aleg un serviciu, o zi și o oră direct pe site. Mai puține telefoane, mai puține neprezentări.",
+"Rental and accommodation sites": "Site-uri pentru închirieri și cazări",
+"Rooms, galleries, availability and booking requests in one place.": "Camere, galerii, disponibilitate și cereri de rezervare într-un singur loc.",
+"Redesigns": "Redesign",
+"Turn an old, slow site into one you're proud to send people to.": "Transform un site vechi și lent într-unul pe care te bucuri să-l trimiți oricui.",
+"Care after launch": "Suport după lansare",
+"Updates, new pages and small fixes when you need them.": "Actualizări, pagini noi și mici reparații când ai nevoie.",
+"Have a project in mind?": "Ai un proiect în minte?",
+"Tell me what your business does and what you want the site to do. I'll reply with ideas, a timeline and a price.": "Spune-mi ce face afacerea ta și ce vrei să facă site-ul. Îți răspund cu idei, un termen și un preț.",
+"Phone": "Telefon",
+"Websites for small businesses": "Site-uri pentru afaceri mici",
+"Stefan smiling, in a black shirt, outdoors": "Stefan zâmbind, în cămașă neagră, în aer liber",
+"Illustration of Stefan's desk: a monitor showing a booking website, a lamp, a plant and a coffee mug": "Ilustrație cu biroul lui Stefan: un monitor cu un site de rezervări, o lampă, o plantă și o cană de cafea",
+"Menu": "Meniu",
+"Stefan, web developer": "Stefan, dezvoltator web"
+};
+const ATTRS = ['alt', 'aria-label'];
+function translate(lang) {
+ const tw = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+ let n;
+ while ((n = tw.nextNode())) {
+  if (n.parentElement.closest('pre,script,style')) continue;
+  if (n.enText === undefined) { const t = n.nodeValue.trim(); if (!t || !(t in RO)) continue; n.enText = n.nodeValue; }
+  const t = n.enText.trim();
+  n.nodeValue = lang === 'ro' ? n.enText.replace(t, RO[t]) : n.enText;
+ }
+ for (const a of ATTRS) for (const el of document.querySelectorAll(`[${a}]`)) {
+  const k = 'en' + a.replace('-', '');
+  if (el.dataset[k] === undefined) { if (!(el.getAttribute(a) in RO)) continue; el.dataset[k] = el.getAttribute(a); }
+  el.setAttribute(a, lang === 'ro' ? RO[el.dataset[k]] : el.dataset[k]);
+ }
+ document.documentElement.lang = lang;
+ document.title = lang === 'ro' ? RO['Stefan, web developer'] : 'Stefan, web developer';
+ langBtn.setAttribute('aria-checked', lang === 'ro' ? 'true' : 'false');
+}
+const langBtn = document.getElementById('lang');
+let lang = 'en';
+try { lang = localStorage.getItem('lang') || ((navigator.language || '').toLowerCase().startsWith('ro') ? 'ro' : 'en'); } catch (e) {}
+translate(lang);
+langBtn.addEventListener('click', () => {
+ lang = lang === 'ro' ? 'en' : 'ro';
+ try { localStorage.setItem('lang', lang); } catch (e) {}
+ translate(lang);
+});
+
+// Mobile menu
+const nav = document.getElementById('nav'), burger = document.getElementById('burger');
+function setMenu(open) { nav.classList.toggle('open', open); burger.setAttribute('aria-expanded', open ? 'true' : 'false'); }
+burger.addEventListener('click', () => setMenu(!nav.classList.contains('open')));
+document.getElementById('menu').addEventListener('click', e => { if (e.target.closest('a')) setMenu(false); });
+addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(false); });
+

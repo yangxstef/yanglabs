@@ -4,21 +4,25 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Stefan, web developer</title>
-<meta name="claude:search" content="Personal portfolio website for Stefan, a freelance web developer who runs yanglabs and builds websites for small businesses. Visitors see a photo of Stefan, a YangLabs title that crumbles into dust falling down the screen as they scroll, an illustrated desk scene, selected projects such as holiday apartment booking sites, a four-step way of working and a contact section. Bold cobalt blue, white and pink, in the style of a one-page developer portfolio.">
+<meta name="claude:search" content="Personal portfolio website for Stefan, a freelance web developer who runs yanglabs and builds websites for small businesses. Visitors see a photo of Stefan, a YangLabs title that crumbles into dust falling down the screen as they scroll, an illustrated desk scene, selected projects such as holiday apartment booking sites, an English and Romanian switch, a scroll-through four-step way of working with an example for each step and a contact section. Bold cobalt blue, white and pink, in the style of a one-page developer portfolio.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;700;800&display=swap">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
 
-<nav>
+<nav id="nav">
  <div class="wrap">
   <a class="logo" href="#top"><i>S</i>Stefan</a>
-  <a class="l" href="#work">Work</a>
-  <a class="l" href="#about">About</a>
-  <a class="l" href="#how">How I work</a>
-  <a class="l" href="#services">Services</a>
-  <a class="l cta" href="#contact">Get in touch</a>
+  <div class="menu" id="menu">
+   <a class="l" href="#work">Work</a>
+   <a class="l" href="#about">About</a>
+   <a class="l" href="#how">How I work</a>
+   <a class="l" href="#services">Services</a>
+   <a class="l cta" href="#contact">Get in touch</a>
+  </div>
+  <button class="lang" id="lang" type="button" role="switch" aria-checked="false" aria-label="Română / English"><span>EN</span><span>RO</span><i></i></button>
+  <button class="burger" id="burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="Menu"><i></i><i></i><i></i></button>
  </div>
 </nav>
 
@@ -138,11 +142,63 @@
  </div>
 </section>
 
-<section class="band how" id="how">
- <div class="wrap">
-  <h2>How I work</h2>
-  <p class="lead">You talk to me the whole way through. No account managers, no hand-offs.</p>
-  <div class="steps" id="steps"></div>
+<section class="how" id="how">
+ <div class="how-track" id="howTrack">
+  <div class="how-pin band">
+   <div class="wrap how-grid">
+    <div>
+     <h2>How I work</h2>
+     <p class="lead">You talk to me the whole way through. No account managers, no hand-offs. Scroll to walk through a project.</p>
+     <ol class="steps" id="steps"></ol>
+    </div>
+    <div class="ex" id="ex">
+     <div class="exi">
+      <div class="panel">
+       <div class="bub me">Tell me about your business. Who are your customers?</div>
+       <div class="bub you">A small guesthouse. Mostly couples on weekend trips.</div>
+       <div class="bub me">What should the site do for you?</div>
+       <div class="bub you">Show the rooms and get booking requests without phone calls.</div>
+       <div class="brief"><b>Project brief</b>4 pages: home, rooms, location, contact. Booking request form. Romanian and English. Launch in 3 weeks.</div>
+      </div>
+      <span class="cap">Example: the first call, turned into a one-page brief.</span>
+     </div>
+     <div class="exi">
+      <div class="panel">
+       <div class="wires">
+        <div class="wire">Home<i class="img"></i><i></i><i style="width:70%"></i><i class="b"></i></div>
+        <div class="wire">Rooms<i class="img"></i><i class="img"></i><i style="width:60%"></i></div>
+        <div class="wire">Contact<i></i><i></i><i></i><i style="height:40px"></i><i class="b"></i></div>
+       </div>
+       <div class="ok"><span>Clickable mock-up</span><span>Your feedback in one round</span></div>
+      </div>
+      <span class="cap">Example: page sketches you can click through before any code.</span>
+     </div>
+     <div class="exi">
+      <div class="panel">
+       <div class="code">
+<pre><em>&lt;form</em> <u>id</u>="booking"<em>&gt;</em>
+  <em>&lt;input</em> <u>type</u>="date" <u>name</u>="checkin"<em>&gt;</em>
+  <em>&lt;input</em> <u>type</u>="date" <u>name</u>="checkout"<em>&gt;</em>
+  <em>&lt;select</em> <u>name</u>="room"<em>&gt;</em>…<em>&lt;/select&gt;</em>
+  <em>&lt;button&gt;</em>Request booking<em>&lt;/button&gt;</em>
+<em>&lt;/form&gt;</em></pre>
+        <div class="phone"><i class="img"></i><i></i><i style="width:70%"></i><i></i><i></i><i class="b"></i></div>
+       </div>
+       <div class="ok"><span>Tested on real phones</span><span>Fast to load</span><span>Forms connected</span></div>
+      </div>
+      <span class="cap">Example: the booking form, built and checked on a phone.</span>
+     </div>
+     <div class="exi">
+      <div class="panel">
+       <div class="bar">https://yourbusiness.ro <b>Live</b></div>
+       <div class="live"><span>Your site is online</span><strong>Customers can find you and book today.</strong></div>
+       <ul class="checks"><li>Domain and HTTPS set up</li><li>Shows up on Google</li><li>Contact form tested</li><li>Changes whenever you need</li></ul>
+      </div>
+      <span class="cap">Example: launch day checklist.</span>
+     </div>
+    </div>
+   </div>
+  </div>
  </div>
 </section>
 
