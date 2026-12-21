@@ -109,10 +109,10 @@ function build() {
  const o = document.createElement('canvas'); o.width = W * dpr; o.height = H * dpr;
  const g = o.getContext('2d'); g.scale(dpr, dpr);
  g.fillStyle = '#fff'; g.textBaseline = 'alphabetic';
- g.font = `800 ${fs}px Archivo, system-ui, sans-serif`;
+ g.font = `700 ${fs}px Archivo, system-ui, sans-serif`;
  // fit to the box width
  const w = g.measureText('YangLabs').width;
- if (w > box) { g.font = `800 ${fs * box / w}px Archivo, system-ui, sans-serif`; }
+ if (w > box) { g.font = `700 ${fs * box / w}px Archivo, system-ui, sans-serif`; }
  g.letterSpacing = '-0.02em';
  const tw = Math.min(w, box), tx = innerWidth <= 720 ? PAD + (box - tw) / 2 : PAD;
  g.fillText('YangLabs', tx, PADY + fs * 0.78);
@@ -168,7 +168,7 @@ addEventListener('scroll', () => { if (!tick) { tick = true; requestAnimationFra
 let lastW = 0;
 const ro = new ResizeObserver(() => { const w = cv.parentElement.clientWidth + 'x' + innerHeight; if (w !== lastW) { lastW = w; build(); } });
 addEventListener('resize', () => { const w = cv.parentElement.clientWidth + 'x' + innerHeight; if (w !== lastW) { lastW = w; build(); } });
-(document.fonts ? document.fonts.load('800 100px Archivo') : Promise.resolve()).catch(() => {}).then(() => ro.observe(cv.parentElement));
+(document.fonts ? document.fonts.load('700 100px Archivo') : Promise.resolve()).catch(() => {}).then(() => ro.observe(cv.parentElement));
 // Background motion: soft drifting light and floating code symbols
 if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
  // Gentle fade-up for blocks as they scroll into view
