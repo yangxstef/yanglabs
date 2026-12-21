@@ -321,7 +321,7 @@ const RO = {
 "Illustration of Stefan typing on a laptop while code appears on the screen": "Ilustrație cu Stefan scriind la laptop, în timp ce codul apare pe ecran",
 "✓ Site is live": "✓ Site-ul e live",
 "Menu": "Meniu",
-"Stefan, web developer": "Stefan, dezvoltator web"
+"YangLabs - Place where ideas become websites": "YangLabs - Locul unde ideile devin site-uri"
 };
 const ATTRS = ['alt', 'aria-label'];
 // Ready-made messages for the WhatsApp and email buttons
@@ -355,7 +355,7 @@ function translate(lang) {
  const M = MSG[lang];
  document.getElementById('fWa').href = document.getElementById('cWa').href = 'https://wa.me/40799029358?text=' + encodeURIComponent(M.wa);
  document.getElementById('cMail').href = 'mailto:contact@yanglabs.ro?subject=' + encodeURIComponent(M.subject) + '&body=' + encodeURIComponent(M.body);
- document.title = lang === 'ro' ? RO['Stefan, web developer'] : 'Stefan, web developer';
+ document.title = lang === 'ro' ? RO['YangLabs - Place where ideas become websites'] : 'YangLabs - Place where ideas become websites';
  langBtn.setAttribute('aria-checked', lang === 'ro' ? 'true' : 'false');
 }
 const langBtn = document.getElementById('lang');
