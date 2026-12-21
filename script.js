@@ -149,13 +149,49 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
  }
  // Gentle fade-up for blocks as they scroll into view
  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), {threshold: .12});
- document.querySelectorAll('.proj, .about img, .about>div, .svc li, .svc>div, .price, .pr>div:first-child, .contact .card, .contact .wrap>div:first-child, #work h2, #work .lead').forEach((el, k) => {
+ document.querySelectorAll('.proj, .qs details, .fq>div:first-child, .about img, .about>div, .svc li, .svc>div, .price, .pr>div:first-child, .contact .card, .contact .wrap>div:first-child, #work h2, #work .lead').forEach((el, k) => {
   el.classList.add('rv'); el.style.transitionDelay = (k % 3) * 0.08 + 's'; io.observe(el);
  });
 }
 
+// FAQ: one answer open at a time
+const qs = document.querySelectorAll('#qs details');
+qs.forEach(d => d.addEventListener('toggle', () => { if (d.open) qs.forEach(o => { if (o !== d) o.open = false; }); }));
+document.getElementById('yr').textContent = new Date().getFullYear();
+// Floating WhatsApp: shows after the hero, hides at the contact section
+{
+ const f = document.getElementById('fWa'), seen = new Set();
+ const io = new IntersectionObserver(es => {
+  es.forEach(e => e.isIntersecting ? seen.add(e.target.id) : seen.delete(e.target.id));
+  f.classList.toggle('on', !seen.has('top') && !seen.has('contact'));
+ });
+ ['top', 'contact'].forEach(id => io.observe(document.getElementById(id)));
+}
+
 // English / Romanian switch
 const RO = {
+"Like what you see?": "Îți place ce vezi?",
+"Let's build yours": "Hai să-l construim pe al tău",
+"Works on phones first": "Gândit întâi pentru telefon",
+"Domain and HTTPS set up": "Domeniu și HTTPS configurate",
+"Set up so Google can find it": "Pregătit ca Google să-l găsească",
+"Call and WhatsApp buttons": "Butoane de apel și WhatsApp",
+"FAQ": "Întrebări",
+"Questions": "Întrebări frecvente",
+"The things people usually ask before we start.": "Ce mă întreabă de obicei oamenii înainte să începem.",
+"What do I need to get started?": "De ce am nevoie ca să începem?",
+"A few words about your business and what you want the site to do. Logo, photos and texts help, but we can sort those out together.": "Câteva cuvinte despre afacerea ta și ce vrei să facă site-ul. Logo-ul, pozele și textele ajută, dar le putem pregăti împreună.",
+"How long does it take?": "Cât durează?",
+"It depends on how many pages and features you need. You get a timeline together with the quote, before any work starts.": "Depinde de câte pagini și funcții ai nevoie. Primești un termen împreună cu oferta, înainte să înceapă lucrul.",
+"Is 200 EUR the final price?": "Sunt 200 EUR prețul final?",
+"200 EUR is where a simple site starts. You get an exact price for your project before we begin, with no surprises later.": "De la 200 EUR pornește un site simplu. Primești prețul exact pentru proiectul tău înainte să începem, fără surprize mai târziu.",
+"Do I own the domain and the site?": "Domeniul și site-ul sunt ale mele?",
+"Yes. The domain is registered in your name and the site is yours.": "Da. Domeniul este înregistrat pe numele tău și site-ul îți aparține.",
+"Can I change things after launch?": "Pot schimba lucruri după lansare?",
+"Yes. Send me what you want changed and I'll update it.": "Da. Îmi trimiți ce vrei schimbat și actualizez eu.",
+"Can the site be in English and Romanian?": "Poate fi site-ul în engleză și română?",
+"Yes, I build sites in both languages, with a switch like the one at the top of this page.": "Da, fac site-uri în ambele limbi, cu un buton ca cel din partea de sus a acestei pagini.",
+"Back to top ↑": "Înapoi sus ↑",
 "Prices": "Prețuri",
 "Clear prices, agreed before any work starts.": "Prețuri clare, stabilite înainte să înceapă lucrul.",
 "Simple web development": "Dezvoltare web simplă",
@@ -281,7 +317,7 @@ function translate(lang) {
  }
  document.documentElement.lang = lang;
  const M = MSG[lang];
- document.getElementById('cWa').href = 'https://wa.me/40799029358?text=' + encodeURIComponent(M.wa);
+ document.getElementById('fWa').href = document.getElementById('cWa').href = 'https://wa.me/40799029358?text=' + encodeURIComponent(M.wa);
  document.getElementById('cMail').href = 'mailto:contact@yanglabs.ro?subject=' + encodeURIComponent(M.subject) + '&body=' + encodeURIComponent(M.body);
  document.title = lang === 'ro' ? RO['Stefan, web developer'] : 'Stefan, web developer';
  langBtn.setAttribute('aria-checked', lang === 'ro' ? 'true' : 'false');
