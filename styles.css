@@ -151,6 +151,10 @@ nav a.l:not(.cta):hover{background-size:calc(100% - 24px) 2px}}
 .pv p{color:var(--mute)}
 .pv .upd{font-size:15px}
 .pv .btn.p{margin-top:18px;background:var(--blue);color:#fff;border-color:var(--blue)}
+.who{display:flex;align-items:center;gap:14px;margin:0 0 10px;font-size:clamp(22px,2.6vw,32px);font-weight:800;max-width:none}
+.who i{width:16px;height:16px;border-radius:50%;background:var(--pink);flex:none}
+.who span{color:var(--pink);letter-spacing:.08em}
+@media(max-width:820px){.who{justify-content:center}}
 /* hero */
 .hero{background:var(--blue);color:#fff;overflow-x:clip;min-height:calc(100svh - 64px);display:flex;flex-direction:column;justify-content:center;padding-block:clamp(16px,3vh,40px)}
 .hero>.wrap{width:100%}
