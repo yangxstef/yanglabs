@@ -5,7 +5,7 @@ const projects = [
  {pic:svgApt, t:"Holiday apartment sites", d:"Booking websites for short-stay apartments: photo galleries, room pages, availability and a simple request-to-book flow that works on any phone.", tags:["Website","Rentals","Mobile first"], link:"https://evanbythesea.ro", host:"evanbythesea.ro"},
  {pic:svgPos, t:"Website offers for guesthouses", d:"Designs pitching ready-made booking sites to accommodation owners, showing what their own site could look like before any code is written.", tags:["Design","Accommodation"]}
 ];
-document.getElementById('projects').innerHTML = projects.map(p=>`<article class="proj"><div class="pic">${p.pic}</div><div class="tx"><h3>${p.t}</h3><p>${p.d}</p><div class="tag">${p.tags.map(t=>`<span>${t}</span>`).join('')}</div>${p.link?`<a class="visit" href="${p.link}" target="_blank" rel="noopener"><span>See it live</span> <b>${p.host} ↗</b></a>`:''}</div></article>`).join('');
+document.getElementById('projects').innerHTML = projects.map(p=>`<article class="proj"><div class="pic">${p.pic}</div><div class="tx"><h3>${p.t}</h3><p>${p.d}</p><p class="tag">${p.tags.join(' · ')}</p>${p.link?`<a class="visit" href="${p.link}" target="_blank" rel="noopener"><span>See it live</span> <b>${p.host} ↗</b></a>`:''}</div></article>`).join('');
 
 const steps = [
  ["Talk","We go through your business, your customers and what the site has to do. Free, no strings."],
@@ -45,7 +45,7 @@ const svc = [
  ["Redesigns","Turn an old, slow site into one you're proud to send people to."],
  ["Care after launch","Updates, new pages and small fixes when you need them."]
 ];
-document.getElementById('svc').innerHTML = svc.map(s=>`<li><span class="dot"></span><div><b>${s[0]}</b><span>${s[1]}</span></div></li>`).join('');
+document.getElementById('svc').innerHTML = svc.map(s=>`<li><b>${s[0]}</b><span>${s[1]}</span></li>`).join('');
 
 const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
 // code typing itself onto the laptop screen
