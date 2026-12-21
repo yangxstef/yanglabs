@@ -260,7 +260,6 @@ const RO = {
 "right on your website": "direct pe site-ul tău",
 "English & Romanian": "Engleză și română",
 "sites in both": "site-uri în ambele limbi",
-"where the sites get made": "unde se fac site-urile",
 "Recent work": "Proiecte recente",
 "A few things I've designed and built lately, from rental booking sites to design proposals.": "Câteva lucruri pe care le-am proiectat și construit recent, de la site-uri de rezervări pentru cazări la propuneri de design.",
 "Holiday apartment sites": "Site-uri pentru apartamente de vacanță",
