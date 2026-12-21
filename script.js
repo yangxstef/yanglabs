@@ -127,6 +127,33 @@ let lastW = 0;
 const ro = new ResizeObserver(() => { const w = cv.parentElement.clientWidth + 'x' + innerHeight; if (w !== lastW) { lastW = w; build(); } });
 addEventListener('resize', () => { const w = cv.parentElement.clientWidth + 'x' + innerHeight; if (w !== lastW) { lastW = w; build(); } });
 (document.fonts ? document.fonts.load('800 100px Archivo') : Promise.resolve()).catch(() => {}).then(() => ro.observe(cv.parentElement));
+// Background motion: soft drifting light and floating code symbols
+if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+ const small = innerWidth < 720;
+ const SETS = {
+  hero: {blob: ['#ff7cc8', '#6f8cff', '#9fe0ff'], sym: '#ffffff', o: .14},
+  how: {blob: ['#ff7cc8', '#2f55ff'], sym: '#8fa6ff', o: .16},
+  prices: {blob: ['#ff7cc8', '#9fe0ff'], sym: '#ffffff', o: .14},
+  contact: {blob: ['#ffffff', '#6f8cff'], sym: '#10237a', o: .12}
+ };
+ const SYM = ['</>', '{ }', '#', '=>', '<div>', '( )', '*', ';', 'css', '.js', '<a>', '[ ]'];
+ const R = (a, b) => a + Math.random() * (b - a);
+ for (const el of document.querySelectorAll('[data-fx]')) {
+  const c = SETS[el.dataset.fx], fx = document.createElement('div');
+  fx.className = 'fx'; fx.setAttribute('aria-hidden', 'true');
+  let h = c.blob.map(col => `<b style="--c:${col};--s:${R(260, 520)}px;--o:${R(.25, .45)};--d:${R(14, 24)}s;--x:${R(-120, 120)}px;--y:${R(-80, 80)}px;left:${R(-10, 80)}%;top:${R(-10, 70)}%"></b>`).join('');
+  const n = small ? 5 : 9;
+  for (let k = 0; k < n; k++) h += `<i style="--c:${c.sym};--o:${c.o};--fs:${R(14, 26)}px;--d:${R(16, 30)}s;--dl:${-R(0, 30)}s;--r:${R(-40, 40)}deg;left:${R(2, 94)}%">${SYM[k % SYM.length].replace(/</g, '&lt;').replace(/>/g, '&gt;')}</i>`;
+  fx.innerHTML = h;
+  el.prepend(fx);
+ }
+ // Gentle fade-up for blocks as they scroll into view
+ const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), {threshold: .12});
+ document.querySelectorAll('.proj, .about img, .about>div, .svc li, .svc>div, .price, .pr>div:first-child, .contact .card, .contact .wrap>div:first-child, #work h2, #work .lead').forEach((el, k) => {
+  el.classList.add('rv'); el.style.transitionDelay = (k % 3) * 0.08 + 's'; io.observe(el);
+ });
+}
+
 // English / Romanian switch
 const RO = {
 "Prices": "Prețuri",

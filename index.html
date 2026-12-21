@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Stefan, web developer</title>
-<meta name="claude:search" content="Personal portfolio website for Stefan, a freelance web developer who runs yanglabs and builds websites for small businesses. Visitors see a photo of Stefan, a YangLabs title that crumbles into dust falling down the screen as they scroll, an illustrated desk scene, selected projects such as holiday apartment booking sites, an English and Romanian switch, a prices section with simple sites from 200 EUR, a scroll-through four-step way of working with an example for each step and a contact section. Bold cobalt blue, white and pink, in the style of a one-page developer portfolio.">
+<meta name="claude:search" content="Personal portfolio website for Stefan, a freelance web developer who runs yanglabs and builds websites for small businesses. Visitors see a photo of Stefan, a YangLabs title that crumbles into dust falling down the screen as they scroll, a desk illustration, selected projects such as holiday apartment booking sites, an English and Romanian switch, a prices section with simple sites from 200 EUR, a scroll-through four-step process with examples and a contact section. Drifting light and floating code symbols in the background. Bold cobalt blue, white and pink, one-page portfolio.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;700;800&display=swap">
 <link rel="stylesheet" href="styles.css">
@@ -26,7 +26,7 @@
  </div>
 </nav>
 
-<header class="hero band" id="top">
+<header class="hero band" id="top" data-fx="hero">
  <div class="brand"><span>YangLabs</span><canvas id="dust" aria-hidden="true"></canvas></div>
  <canvas id="fall" aria-hidden="true"></canvas>
  <div class="wrap">
@@ -58,7 +58,7 @@
    <rect width="640" height="470" fill="url(#wall)"/>
    <!-- window far back -->
    <rect x="400" y="0" width="220" height="150" rx="14" fill="#4a6bff" opacity=".45"/>
-   <circle cx="560" cy="44" r="20" fill="#ffd6ef" opacity=".9"/>
+   <circle class="bob" cx="560" cy="44" r="20" fill="#ffd6ef" opacity=".9"/>
    <path d="M400 130 q40-30 80-10 t90-12 t50 6 v36 h-220z" fill="#3a5cf0" opacity=".7"/>
    <!-- lamp glow -->
    <ellipse cx="160" cy="200" rx="300" ry="230" fill="url(#glow)"/>
@@ -112,7 +112,7 @@
    <path d="M432 322 h40 v34 a8 8 0 0 1 -8 8 h-24 a8 8 0 0 1 -8 -8z" fill="#ffffff"/>
    <path d="M456 322 h16 v34 a8 8 0 0 1 -8 8 h-8z" fill="#dfe3f5"/>
    <path d="M472 330 q14 0 14 12 t-14 12" stroke="#ffffff" stroke-width="5" fill="none"/>
-   <path d="M444 314 q-6-10 0-18 M458 314 q-6-10 0-18" stroke="#ffffff" stroke-opacity=".6" stroke-width="3" fill="none" stroke-linecap="round"/>
+   <path class="steam" d="M444 314 q-6-10 0-18 M458 314 q-6-10 0-18" stroke="#ffffff" stroke-opacity=".6" stroke-width="3" fill="none" stroke-linecap="round"/>
    <!-- keyboard -->
    <rect x="232" y="384" width="200" height="22" rx="6" fill="#c9d2f5"/>
    <rect x="232" y="384" width="200" height="6" rx="3" fill="#e6eaff"/>
@@ -144,7 +144,7 @@
 
 <section class="how" id="how">
  <div class="how-track" id="howTrack">
-  <div class="how-pin band">
+  <div class="how-pin band" data-fx="how">
    <div class="wrap how-grid">
     <div>
      <h2>How I work</h2>
@@ -213,7 +213,7 @@
  </div>
 </section>
 
-<section class="band prices" id="prices">
+<section class="band prices" id="prices" data-fx="prices">
  <div class="wrap pr">
   <div>
    <h2>Prices</h2>
@@ -229,7 +229,7 @@
  </div>
 </section>
 
-<section class="band contact" id="contact">
+<section class="band contact" id="contact" data-fx="contact">
  <div class="wrap">
   <div>
    <h2>Have a project in mind?</h2>
