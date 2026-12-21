@@ -1,5 +1,5 @@
-const svgApt = `<svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice"><rect width="320" height="200" fill="#ffe6d6"/><circle cx="262" cy="46" r="22" fill="#ffb37a"/><path d="M0 150 q60-40 120-20 t120-10 t80 10 v80 h-320z" fill="#5ab0d8"/><path d="M0 168 q80-20 160 0 t160 0 v40 h-320z" fill="#2f86b8"/><rect x="70" y="58" width="110" height="92" fill="#fff"/><path d="M60 62 l65-34 l65 34z" fill="#e0604a"/><rect x="84" y="76" width="24" height="24" fill="#5ab0d8"/><rect x="142" y="76" width="24" height="24" fill="#5ab0d8"/><rect x="112" y="112" width="26" height="38" fill="#e0604a"/><rect x="200" y="96" width="96" height="44" rx="8" fill="#fff"/><rect x="210" y="106" width="60" height="7" rx="3" fill="#1d1d2b"/><rect x="210" y="120" width="40" height="10" rx="4" fill="#e0604a"/></svg>`;
-const svgPos = `<svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice"><rect width="320" height="200" fill="#1d3fd6"/><g transform="rotate(-6 110 100)"><rect x="44" y="26" width="130" height="160" rx="6" fill="#fff"/><rect x="56" y="40" width="106" height="66" rx="4" fill="#ffd6ef"/><path d="M56 96 l30-22 l24 14 l22-14 l30 22 v10 h-106z" fill="#ff7cc8"/><rect x="56" y="116" width="90" height="10" rx="3" fill="#111326"/><rect x="56" y="132" width="70" height="7" rx="3" fill="#9aa3cc"/><rect x="56" y="156" width="56" height="18" rx="6" fill="#1d3fd6"/></g><g transform="rotate(5 230 100)"><rect x="170" y="34" width="120" height="150" rx="6" fill="#ff7cc8"/><rect x="182" y="48" width="96" height="12" rx="3" fill="#10237a"/><rect x="182" y="66" width="70" height="8" rx="3" fill="#fff"/><g fill="#fff">${[0,1,2].map(i=>`<rect x="182" y="${90+i*26}" width="96" height="18" rx="4"/>`).join('')}</g></g></svg>`;
+const svgApt = `<svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="320" height="200" fill="#12151c"/><rect x="20" y="20" width="280" height="180" rx="8" fill="#171a22" stroke="#262b36"/><circle cx="36" cy="34" r="3" fill="#3a404e"/><circle cx="47" cy="34" r="3" fill="#3a404e"/><circle cx="58" cy="34" r="3" fill="#3a404e"/><rect x="74" y="27" width="150" height="14" rx="4" fill="#0f1218"/><text x="82" y="37.5" font-family="ui-monospace,Consolas,monospace" font-size="9" fill="#9aa0b2">evanbythesea.ro</text><rect x="36" y="56" width="124" height="74" rx="4" fill="#232733"/><rect x="172" y="60" width="110" height="10" rx="3" fill="#2c3240"/><rect x="172" y="78" width="90" height="7" rx="3" fill="#262b36"/><rect x="172" y="91" width="100" height="7" rx="3" fill="#262b36"/><rect x="172" y="110" width="56" height="18" rx="4" fill="#3a404e"/><rect x="36" y="144" width="74" height="40" rx="4" fill="#20242e"/><rect x="122" y="144" width="74" height="40" rx="4" fill="#20242e"/><rect x="208" y="144" width="74" height="40" rx="4" fill="#20242e"/></svg>`;
+const svgPos = `<svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="320" height="200" fill="#12151c"/><rect x="20" y="20" width="280" height="180" rx="8" fill="#171a22" stroke="#262b36"/><circle cx="36" cy="34" r="3" fill="#3a404e"/><circle cx="47" cy="34" r="3" fill="#3a404e"/><circle cx="58" cy="34" r="3" fill="#3a404e"/><rect x="74" y="27" width="150" height="14" rx="4" fill="#0f1218"/><text x="82" y="37.5" font-family="ui-monospace,Consolas,monospace" font-size="9" fill="#9aa0b2">guesthouse-proposal</text><rect x="36" y="56" width="124" height="74" rx="4" fill="#232733"/><rect x="172" y="60" width="110" height="10" rx="3" fill="#2c3240"/><rect x="172" y="78" width="90" height="7" rx="3" fill="#262b36"/><rect x="172" y="91" width="100" height="7" rx="3" fill="#262b36"/><rect x="172" y="110" width="56" height="18" rx="4" fill="#3a404e"/><rect x="36" y="144" width="74" height="40" rx="4" fill="#20242e"/><rect x="122" y="144" width="74" height="40" rx="4" fill="#20242e"/><rect x="208" y="144" width="74" height="40" rx="4" fill="#20242e"/></svg>`;
 
 const projects = [
  {pic:svgApt, t:"Holiday apartment sites", d:"Booking websites for short-stay apartments: photo galleries, room pages, availability and a simple request-to-book flow that works on any phone.", tags:["Website","Rentals","Mobile first"], link:"https://evanbythesea.ro", host:"evanbythesea.ro"},
@@ -50,7 +50,7 @@ document.getElementById('svc').innerHTML = svc.map(s=>`<li><span class="dot"></s
 const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
 // code typing itself onto the laptop screen
 {
- const T = '#ff7cc8', A = '#ffd36e', S = '#8ee6b0', X = '#e6eaff', C = '#7f8bd6';
+ const T = '#8fa6ff', A = '#c9ccd6', S = '#a8b0c2', X = '#eceef4', C = '#5d6475';
  const L = [
   [['<!-- your new website -->', C]],
   [['<header ', T], ['class', A], ['=', X], ['"hero"', S], ['>', T]],
@@ -67,12 +67,12 @@ const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
   let h = '', left = n;
   for (let i = 0; i < L.length; i++) {
    const y = 134 + i * 15;
-   h += `<text x="298" y="${y}" fill="#4a5599">${i + 1}</text>`;
+   h += `<text x="298" y="${y}" fill="#4a5060">${i + 1}</text>`;
    if (left <= 0 && i > 0) break;
    let t = '';
    for (const [txt, col] of L[i]) { if (left <= 0) break; const part = txt.slice(0, left); left -= part.length; t += `<tspan fill="${col}">${esc(part)}</tspan>`; }
    const done = left > 0 || i === L.length - 1;
-   if (!done || i === L.length - 1) { h += `<text x="316" y="${y}">${t}<tspan class="cur" fill="#ff7cc8">▍</tspan></text>`; break; }
+   if (!done || i === L.length - 1) { h += `<text x="316" y="${y}">${t}<tspan class="cur" fill="#3d63ff">▍</tspan></text>`; break; }
    h += `<text x="316" y="${y}">${t}</text>`;
   }
   code.innerHTML = h;
@@ -94,7 +94,7 @@ const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
 // YangLabs title that turns to dust as you scroll
 const cv = document.getElementById('dust'), cx = cv.getContext('2d');
 const fc = document.getElementById('fall'), fx = fc.getContext('2d');
-const COLS = ['#ffffff', '#ff7cc8', '#8fa6ff'];
+const COLS = ['#ffffff', '#c9ccd6', '#8a90a0'];
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const PAD = 80, PADY = 60;
 let W = 0, H = 0, dpr = 1, img = null, parts = [], last = -1, partsFor = null;
@@ -171,24 +171,6 @@ addEventListener('resize', () => { const w = cv.parentElement.clientWidth + 'x' 
 (document.fonts ? document.fonts.load('800 100px Archivo') : Promise.resolve()).catch(() => {}).then(() => ro.observe(cv.parentElement));
 // Background motion: soft drifting light and floating code symbols
 if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
- const small = innerWidth < 720;
- const SETS = {
-  hero: {blob: ['#ff7cc8', '#6f8cff', '#9fe0ff'], sym: '#ffffff', o: .14},
-  how: {blob: ['#ff7cc8', '#2f55ff'], sym: '#8fa6ff', o: .16},
-  prices: {blob: ['#ff7cc8', '#9fe0ff'], sym: '#ffffff', o: .14},
-  contact: {blob: ['#ffffff', '#6f8cff'], sym: '#10237a', o: .12}
- };
- const SYM = ['</>', '{ }', '#', '=>', '<div>', '( )', '*', ';', 'css', '.js', '<a>', '[ ]'];
- const R = (a, b) => a + Math.random() * (b - a);
- for (const el of document.querySelectorAll('[data-fx]')) {
-  const c = SETS[el.dataset.fx], fx = document.createElement('div');
-  fx.className = 'fx'; fx.setAttribute('aria-hidden', 'true');
-  let h = c.blob.map(col => `<b style="--c:${col};--s:${R(260, 520)}px;--o:${R(.25, .45)};--d:${R(14, 24)}s;--x:${R(-120, 120)}px;--y:${R(-80, 80)}px;left:${R(-10, 80)}%;top:${R(-10, 70)}%"></b>`).join('');
-  const n = small ? 5 : 9;
-  for (let k = 0; k < n; k++) h += `<i style="--c:${c.sym};--o:${c.o};--fs:${R(14, 26)}px;--d:${R(16, 30)}s;--dl:${-R(0, 30)}s;--r:${R(-40, 40)}deg;left:${R(2, 94)}%" data-t="${SYM[k % SYM.length].replace(/</g, '&lt;').replace(/>/g, '&gt;')}"></i>`;
-  fx.innerHTML = h;
-  el.prepend(fx);
- }
  // Gentle fade-up for blocks as they scroll into view
  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), {threshold: .12});
  document.querySelectorAll('.proj, .rq, .qs details, section h2:not(#work h2), .how .lead, .fq>div:first-child, .about img, .about>div, .svc li, .svc>div, .price, .pr>div:first-child, .contact .card, .contact .wrap>div:first-child, #work h2, #work .lead').forEach((el, k) => {

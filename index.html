@@ -43,7 +43,7 @@
  </div>
 </nav>
 
-<header class="hero band" id="top" data-fx="hero">
+<header class="hero band" id="top">
  <div class="brand"><span>YangLabs</span><canvas id="dust" aria-hidden="true"></canvas></div>
  <canvas id="fall" aria-hidden="true"></canvas>
  <div class="wrap">
@@ -64,37 +64,34 @@
   <!-- Illustration: typing on a laptop -->
   <svg id="art" viewBox="0 0 640 470" role="img" aria-label="Illustration of Stefan typing on a laptop while code appears on the screen">
    <defs>
-    <linearGradient id="wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2f55ff"/><stop offset="1" stop-color="#1d3fd6"/></linearGradient>
-    <radialGradient id="glow" cx=".62" cy=".4" r=".6"><stop offset="0" stop-color="#9fd0ff" stop-opacity=".45"/><stop offset="1" stop-color="#9fd0ff" stop-opacity="0"/></radialGradient>
-    <clipPath id="frame"><rect width="640" height="470" rx="24"/></clipPath>
+    <linearGradient id="wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#14171e"/><stop offset="1" stop-color="#14171e"/></linearGradient>
+    <clipPath id="frame"><rect width="640" height="470" rx="12"/></clipPath>
     <clipPath id="scrc"><rect x="292" y="96" width="300" height="196" rx="6"/></clipPath>
    </defs>
    <g clip-path="url(#frame)">
    <rect width="640" height="470" fill="url(#wall)"/>
    <!-- window -->
-   <rect x="24" y="0" width="190" height="140" rx="14" fill="#4a6bff" opacity=".45"/>
-   <circle class="bob" cx="70" cy="46" r="20" fill="#ffd6ef" opacity=".9"/>
-   <path d="M24 120 q40-28 80-10 t110-8 v38 h-190z" fill="#3a5cf0" opacity=".7"/>
-   <!-- screen glow -->
-   <ellipse class="glw" cx="410" cy="200" rx="260" ry="200" fill="url(#glow)"/>
+   <rect x="24" y="0" width="190" height="140" rx="14" fill="#1b1f28"/>
+   <circle cx="70" cy="46" r="20" fill="#2a2f3a"/>
+   <path d="M24 120 q40-28 80-10 t110-8 v38 h-190z" fill="#20242e"/>
    <!-- desk -->
-   <rect x="0" y="352" width="640" height="118" fill="#10237a"/>
-   <rect x="0" y="344" width="640" height="14" rx="3" fill="#ff7cc8"/>
-   <rect x="0" y="358" width="640" height="10" fill="#0b1650" opacity=".55"/>
+   <rect x="0" y="352" width="640" height="118" fill="#101319"/>
+   <rect x="0" y="344" width="640" height="14" rx="3" fill="#262b36"/>
+   <rect x="0" y="358" width="640" height="10" fill="#0a0c10" opacity=".6"/>
    <g transform="translate(-34 0)">
    <!-- laptop screen -->
-   <rect x="280" y="84" width="324" height="220" rx="14" fill="#0b1650"/>
-   <rect x="280" y="84" width="324" height="5" rx="2" fill="#3a5cf0"/>
+   <rect x="280" y="84" width="324" height="220" rx="14" fill="#0a0c10"/>
+   <rect x="280" y="84" width="324" height="5" rx="2" fill="#262b36"/>
    <g clip-path="url(#scrc)">
-    <rect x="292" y="96" width="300" height="196" fill="#111a4d"/>
-    <rect x="292" y="96" width="300" height="20" fill="#1a2566"/>
-    <circle cx="304" cy="106" r="3.5" fill="#ff7cc8"/><circle cx="316" cy="106" r="3.5" fill="#ffd36e"/><circle cx="328" cy="106" r="3.5" fill="#56d394"/>
-    <rect x="346" y="101" width="64" height="10" rx="3" fill="#2a3680"/>
-    <text x="352" y="109.5" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="8" fill="#a9b4ff">index.html</text>
+    <rect x="292" y="96" width="300" height="196" fill="#0f1218"/>
+    <rect x="292" y="96" width="300" height="20" fill="#181c25"/>
+    <circle cx="304" cy="106" r="3.5" fill="#3a404e"/><circle cx="316" cy="106" r="3.5" fill="#3a404e"/><circle cx="328" cy="106" r="3.5" fill="#3a404e"/>
+    <rect x="346" y="101" width="64" height="10" rx="3" fill="#242936"/>
+    <text x="352" y="109.5" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="8" fill="#9aa0b2">index.html</text>
     <g id="code" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11.5" xml:space="preserve"></g>
    </g>
    <!-- "live" toast -->
-   <g id="toast" class="toast"><rect x="468" y="58" width="124" height="34" rx="17" fill="#ff7cc8"/><text x="530" y="80" text-anchor="middle" font-family="Archivo, sans-serif" font-weight="800" font-size="14" fill="#111326">✓ Site is live</text></g>
+   <g id="toast" class="toast"><rect x="468" y="58" width="124" height="34" rx="8" fill="#3d63ff"/><text x="530" y="80" text-anchor="middle" font-family="Archivo, sans-serif" font-weight="800" font-size="14" fill="#ffffff">✓ Site is live</text></g>
    <!-- laptop base -->
    <path d="M262 304 h360 l26 40 h-412z" fill="#c9d2f5"/>
    <path d="M262 304 h360 l4 6 h-368z" fill="#e6eaff"/>
@@ -118,7 +115,7 @@
    <path d="M108 290 q6-44 44-48 q40 2 44 46 q-10-22-22-26 q-6 10-22 6 q-16 6-26-4 q-12 6-18 26z" fill="#4e3021"/>
    <path d="M120 262 q14-14 30-10 M156 252 q16-4 26 10" stroke="#6b4430" stroke-width="4" fill="none" stroke-linecap="round"/>
    </g>
-   <text x="470" y="430" text-anchor="middle" font-family="Archivo, sans-serif" font-weight="700" font-size="15" fill="#c3ccff" letter-spacing="2">The Lab</text>
+   <text x="470" y="430" text-anchor="middle" font-family="Archivo, sans-serif" font-weight="700" font-size="15" fill="#9aa0b2" letter-spacing="2">The Lab</text>
   </svg>
  </div>
 </header>
@@ -158,7 +155,7 @@
 
 <section class="how" id="how">
  <div class="how-track" id="howTrack">
-  <div class="how-pin band" data-fx="how">
+  <div class="how-pin band">
    <div class="wrap how-grid">
     <div>
      <h2>How I work</h2>
@@ -227,7 +224,7 @@
  </div>
 </section>
 
-<section class="band prices" id="prices" data-fx="prices">
+<section class="band prices" id="prices">
  <div class="wrap pr">
   <div>
    <h2>Prices</h2>
@@ -266,7 +263,7 @@
  </div>
 </section>
 
-<section class="band contact" id="contact" data-fx="contact">
+<section class="band contact" id="contact">
  <div class="wrap">
   <div>
    <h2>Have a project in mind?</h2>
