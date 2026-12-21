@@ -72,7 +72,7 @@ const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
    let t = '';
    for (const [txt, col] of L[i]) { if (left <= 0) break; const part = txt.slice(0, left); left -= part.length; t += `<tspan fill="${col}">${esc(part)}</tspan>`; }
    const done = left > 0 || i === L.length - 1;
-   if (!done || n >= total) { h += `<text x="316" y="${y}">${t}<tspan class="cur" fill="#ff7cc8">▍</tspan></text>`; break; }
+   if (!done || i === L.length - 1) { h += `<text x="316" y="${y}">${t}<tspan class="cur" fill="#ff7cc8">▍</tspan></text>`; break; }
    h += `<text x="316" y="${y}">${t}</text>`;
   }
   code.innerHTML = h;
@@ -97,7 +97,7 @@ const fc = document.getElementById('fall'), fx = fc.getContext('2d');
 const COLS = ['#ffffff', '#ff7cc8', '#8fa6ff'];
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const PAD = 80, PADY = 60;
-let W = 0, H = 0, dpr = 1, img = null, parts = [], last = -1;
+let W = 0, H = 0, dpr = 1, img = null, parts = [], last = -1, partsFor = null;
 function build() {
  const box = cv.parentElement.clientWidth;
  if (!box) return;
@@ -117,6 +117,12 @@ function build() {
  const tw = Math.min(w, box), tx = innerWidth <= 720 ? PAD + (box - tw) / 2 : PAD;
  g.fillText('YangLabs', tx, PADY + fs * 0.78);
  img = o;
+ parts = []; partsFor = null;
+ fc.width = innerWidth * dpr; fc.height = innerHeight * dpr;
+ last = -1; draw();
+}
+function makeParts() {
+ const o = img, g = o.getContext('2d'), box = W - PAD * 2;
  const d = g.getImageData(0, 0, o.width, o.height).data, st = 3, ow = o.width;
  parts = [];
  for (let y = 0; y < H; y += st) for (let x = 0; x < W; x += st) {
@@ -126,11 +132,11 @@ function build() {
    else parts.push({x, y, f: 0, d: ((x - PAD) / box) * 0.55 + r * 0.2});
   }
  }
- fc.width = innerWidth * dpr; fc.height = innerHeight * dpr;
- last = -1; draw();
+ partsFor = img;
 }
 function draw() {
  if (!img) return;
+ if (scrollY > 0 && partsFor !== img) makeParts();
  const range = Math.max(H * 1.4, 320);
  const p = Math.min(Math.max(scrollY / range, 0), 1.2);
  if (p === last) return; last = p;
@@ -179,7 +185,7 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
   fx.className = 'fx'; fx.setAttribute('aria-hidden', 'true');
   let h = c.blob.map(col => `<b style="--c:${col};--s:${R(260, 520)}px;--o:${R(.25, .45)};--d:${R(14, 24)}s;--x:${R(-120, 120)}px;--y:${R(-80, 80)}px;left:${R(-10, 80)}%;top:${R(-10, 70)}%"></b>`).join('');
   const n = small ? 5 : 9;
-  for (let k = 0; k < n; k++) h += `<i style="--c:${c.sym};--o:${c.o};--fs:${R(14, 26)}px;--d:${R(16, 30)}s;--dl:${-R(0, 30)}s;--r:${R(-40, 40)}deg;left:${R(2, 94)}%">${SYM[k % SYM.length].replace(/</g, '&lt;').replace(/>/g, '&gt;')}</i>`;
+  for (let k = 0; k < n; k++) h += `<i style="--c:${c.sym};--o:${c.o};--fs:${R(14, 26)}px;--d:${R(16, 30)}s;--dl:${-R(0, 30)}s;--r:${R(-40, 40)}deg;left:${R(2, 94)}%" data-t="${SYM[k % SYM.length].replace(/</g, '&lt;').replace(/>/g, '&gt;')}"></i>`;
   fx.innerHTML = h;
   el.prepend(fx);
  }
