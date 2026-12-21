@@ -210,6 +210,29 @@ document.getElementById('yr').textContent = new Date().getFullYear();
  ['top', 'contact'].forEach(id => io.observe(document.getElementById(id)));
 }
 
+// Scroll-spy: highlight the menu item for the section on screen
+{
+ const links = [...document.querySelectorAll('#menu a.l[href^="#"]')];
+ const secs = links.map(a => document.querySelector(a.getAttribute('href')));
+ let on = null, tick = false;
+ function spy() {
+  tick = false;
+  const line = 64 + innerHeight * 0.35;
+  let k = -1;
+  secs.forEach((s, i) => { if (s && s.offsetParent !== null && s.getBoundingClientRect().top <= line) k = i; });
+  if (innerHeight + scrollY >= document.documentElement.scrollHeight - 4) k = links.findIndex(a => a.getAttribute('href') === '#contact');
+  const a = links[k] || null;
+  if (a === on) return;
+  if (on) { on.classList.remove('on'); on.removeAttribute('aria-current'); }
+  if (a) { a.classList.add('on'); a.setAttribute('aria-current', 'location'); }
+  on = a;
+ }
+ addEventListener('scroll', () => { if (!tick) { tick = true; requestAnimationFrame(spy); } }, {passive: true});
+ addEventListener('resize', spy);
+ addEventListener('hashchange', spy);
+ spy();
+}
+
 // English / Romanian switch
 const RO = {
 "Bucharest, Romania": "București, România",
