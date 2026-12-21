@@ -213,6 +213,8 @@ if (!document.getElementById('contact')) {
 
 // English / Romanian switch
 const RO = {
+"I build websites for": "Construiesc site-uri pentru",
+"small businesses.": "afaceri mici.",
 "Client review": "Recenzie de la un client",
 "Website for two sea-view holiday apartments in Costinești.": "Site pentru două apartamente de vacanță cu vedere la mare în Costinești.",
 "Calendar sync with Airbnb and Booking.com": "Sincronizare calendar cu Airbnb și Booking.com",
