@@ -210,6 +210,7 @@ document.getElementById('yr').textContent = new Date().getFullYear();
 
 // English / Romanian switch
 const RO = {
+"The Lab": "Laboratorul",
 "“Stefan built the website for our holiday apartments, evanbythesea.ro, and I couldn't be happier. He listened to what we needed, explained everything simply, and the site was ready quickly. It looks beautiful on phones, and guests can find us and get in touch easily. I recommend him to any small business.”": "„Stefan a făcut site-ul pentru apartamentele noastre de vacanță, evanbythesea.ro, și nu puteam fi mai mulțumită. A ascultat ce aveam nevoie, ne-a explicat totul simplu, iar site-ul a fost gata repede. Arată superb pe telefon, iar oaspeții ne găsesc și ne contactează ușor. Îl recomand oricărei afaceri mici.”",
 "Holiday apartments, Costinești": "Apartamente de vacanță, Costinești",
 "Like what you see?": "Îți place ce vezi?",
