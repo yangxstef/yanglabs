@@ -1,11 +1,11 @@
-const svgApt = `<svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="320" height="200" fill="#12151c"/><rect x="20" y="20" width="280" height="180" rx="8" fill="#171a22" stroke="#262b36"/><circle cx="36" cy="34" r="3" fill="#3a404e"/><circle cx="47" cy="34" r="3" fill="#3a404e"/><circle cx="58" cy="34" r="3" fill="#3a404e"/><rect x="74" y="27" width="150" height="14" rx="4" fill="#0f1218"/><text x="82" y="37.5" font-family="ui-monospace,Consolas,monospace" font-size="9" fill="#9aa0b2">evanbythesea.ro</text><rect x="36" y="56" width="124" height="74" rx="4" fill="#232733"/><rect x="172" y="60" width="110" height="10" rx="3" fill="#2c3240"/><rect x="172" y="78" width="90" height="7" rx="3" fill="#262b36"/><rect x="172" y="91" width="100" height="7" rx="3" fill="#262b36"/><rect x="172" y="110" width="56" height="18" rx="4" fill="#3a404e"/><rect x="36" y="144" width="74" height="40" rx="4" fill="#20242e"/><rect x="122" y="144" width="74" height="40" rx="4" fill="#20242e"/><rect x="208" y="144" width="74" height="40" rx="4" fill="#20242e"/></svg>`;
 const svgPos = `<svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="320" height="200" fill="#12151c"/><rect x="20" y="20" width="280" height="180" rx="8" fill="#171a22" stroke="#262b36"/><circle cx="36" cy="34" r="3" fill="#3a404e"/><circle cx="47" cy="34" r="3" fill="#3a404e"/><circle cx="58" cy="34" r="3" fill="#3a404e"/><rect x="74" y="27" width="150" height="14" rx="4" fill="#0f1218"/><text x="82" y="37.5" font-family="ui-monospace,Consolas,monospace" font-size="9" fill="#9aa0b2">guesthouse-proposal</text><rect x="36" y="56" width="124" height="74" rx="4" fill="#232733"/><rect x="172" y="60" width="110" height="10" rx="3" fill="#2c3240"/><rect x="172" y="78" width="90" height="7" rx="3" fill="#262b36"/><rect x="172" y="91" width="100" height="7" rx="3" fill="#262b36"/><rect x="172" y="110" width="56" height="18" rx="4" fill="#3a404e"/><rect x="36" y="144" width="74" height="40" rx="4" fill="#20242e"/><rect x="122" y="144" width="74" height="40" rx="4" fill="#20242e"/><rect x="208" y="144" width="74" height="40" rx="4" fill="#20242e"/></svg>`;
 
 const projects = [
- {pic:svgApt, t:"Evan by the Sea", d:"Website for holiday apartments in Costinești: photo galleries, room pages and a booking request form, built to work on phones.", tags:["Website","Rentals","Costinești"], link:"https://evanbythesea.ro", host:"evanbythesea.ro"},
+ {pic:`<img src="/images/work/evan-desktop-720.webp" srcset="/images/work/evan-desktop-720.webp 720w, /images/work/evan-desktop.webp 1200w" sizes="(max-width: 820px) 92vw, 680px" alt="The evanbythesea.ro home page" width="1200" height="750" loading="lazy" decoding="async">`, t:"Evan by the Sea", d:"Website for two sea-view holiday apartments in Costinești: apartment pages, free dates, guest reviews and direct contact by WhatsApp, phone or email.", tags:["Website","Rentals","Costinești"], link:"https://evanbythesea.ro", host:"evanbythesea.ro", story:"/work/evanbythesea/"},
  {pic:svgPos, t:"Guesthouse website proposals", d:"Design mockups for guesthouse owners, so they can see what their own site would look like before any code is written.", tags:["Design","Accommodation"]}
 ];
-document.getElementById('projects').innerHTML = projects.map(p=>`<article class="proj"><div class="pic">${p.pic}</div><div class="tx"><h3>${p.t}</h3><p>${p.d}</p><p class="tag">${p.tags.join(' · ')}</p>${p.link?`<a class="visit" href="${p.link}" target="_blank" rel="noopener"><span>See it live</span> <b>${p.host} ↗</b></a>`:''}</div></article>`).join('');
+const projEl = document.getElementById('projects');
+if (projEl) projEl.innerHTML = projects.map(p=>`<article class="proj"><div class="pic">${p.pic}</div><div class="tx"><h3>${p.t}</h3><p>${p.d}</p><p class="tag">${p.tags.join(' · ')}</p>${p.story?`<a class="visit story" href="${p.story}"><span>Read the project story</span> <b>→</b></a>`:''}${p.link?`<a class="visit" href="${p.link}" target="_blank" rel="noopener"><span>See it live</span> <b>${p.host} ↗</b></a>`:''}</div></article>`).join('');
 
 const steps = [
  ["Talk","We go through your business, your customers and what the site has to do. The first call is free."],
@@ -13,9 +13,11 @@ const steps = [
  ["Build","I code it, set up the contact and booking request forms, and test it on real phones."],
  ["Launch","Your site goes live on your domain, and I stay around for changes and fixes."]
 ];
-document.getElementById('steps').innerHTML = steps.map((s,i)=>`<li><button class="step" type="button" data-i="${i}"><span class="n">${i+1}</span><b>${s[0]}</b><p>${s[1]}</p></button></li>`).join('');
+const stepsEl = document.getElementById('steps');
+if (stepsEl) stepsEl.innerHTML = steps.map((s,i)=>`<li><button class="step" type="button" data-i="${i}"><span class="n">${i+1}</span><b>${s[0]}</b><p>${s[1]}</p></button></li>`).join('');
 
 // How I work: one screen per step, highlight follows the scroll
+if (document.getElementById('howTrack')) {
 const track = document.getElementById('howTrack');
 const stepBtns = [...document.querySelectorAll('.step')], exs = [...document.querySelectorAll('.exi')];
 let cur = -1;
@@ -37,6 +39,7 @@ stepBtns.forEach(b => b.addEventListener('click', () => {
 addEventListener('scroll', howScroll, {passive: true});
 addEventListener('resize', howScroll);
 howScroll();
+}
 
 const svc = [
  ["Business websites","A clear site with your services, prices, photos and contact, built to load fast."],
@@ -45,11 +48,12 @@ const svc = [
  ["Redesigns","I rebuild old or slow sites so they work on phones and load quickly."],
  ["Care after launch","Updates, new pages and small fixes when you need them."]
 ];
-document.getElementById('svc').innerHTML = svc.map(s=>`<li><b>${s[0]}</b><span>${s[1]}</span></li>`).join('');
+const svcEl = document.getElementById('svc');
+if (svcEl) svcEl.innerHTML = svc.map(s=>`<li><b>${s[0]}</b><span>${s[1]}</span></li>`).join('');
 
 const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
 // code typing itself onto the laptop screen
-{
+if (document.getElementById('code')) {
  const T = '#8fa6ff', A = '#c9ccd6', S = '#a8b0c2', X = '#eceef4', C = '#5d6475';
  const L = [
   [['<!-- your new website -->', C]],
@@ -91,7 +95,8 @@ const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
  }
 }
 
-// YangLabs title that turns to dust as you scroll
+// YangLabs title that turns to dust as you scroll (home page only)
+if (document.getElementById('dust')) {
 const cv = document.getElementById('dust'), cx = cv.getContext('2d');
 const fc = document.getElementById('fall'), fx = fc.getContext('2d');
 const COLS = ['#ffffff', '#c9ccd6', '#8a90a0'];
@@ -169,6 +174,7 @@ let lastW = 0;
 const ro = new ResizeObserver(() => { const w = cv.parentElement.clientWidth + 'x' + innerHeight; if (w !== lastW) { lastW = w; build(); } });
 addEventListener('resize', () => { const w = cv.parentElement.clientWidth + 'x' + innerHeight; if (w !== lastW) { lastW = w; build(); } });
 (document.fonts ? document.fonts.load('700 100px Archivo') : Promise.resolve()).catch(() => {}).then(() => ro.observe(cv.parentElement));
+}
 // Background motion: soft drifting light and floating code symbols
 if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
  // Gentle fade-up for blocks as they scroll into view
@@ -182,41 +188,80 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
 const qs = document.querySelectorAll('#qs details');
 qs.forEach(d => d.addEventListener('toggle', () => { if (d.open) qs.forEach(o => { if (o !== d) o.open = false; }); }));
 document.getElementById('yr').textContent = new Date().getFullYear();
-// Floating WhatsApp: shows after the hero, hides at the contact section
-{
+// Floating WhatsApp: shows after the page header, hidden on the contact page
+if (!document.getElementById('contact')) {
  const f = document.getElementById('fWa'), seen = new Set();
  const io = new IntersectionObserver(es => {
   es.forEach(e => e.isIntersecting ? seen.add(e.target.id) : seen.delete(e.target.id));
   f.classList.toggle('on', !seen.has('top') && !seen.has('contact'));
  });
- ['top', 'contact'].forEach(id => io.observe(document.getElementById(id)));
+ ['top'].forEach(id => { const el = document.getElementById(id); el ? io.observe(el) : f.classList.add('on'); });
 }
 
-// Scroll-spy: highlight the menu item for the section on screen
+// Highlight the menu item for the page you're on
 {
- const links = [...document.querySelectorAll('#menu a.l[href^="#"]')];
- const secs = links.map(a => document.querySelector(a.getAttribute('href')));
- let on = null, tick = false;
- function spy() {
-  tick = false;
-  const line = 64 + innerHeight * 0.35;
-  let k = -1;
-  secs.forEach((s, i) => { if (s && s.offsetParent !== null && s.getBoundingClientRect().top <= line) k = i; });
-  if (innerHeight + scrollY >= document.documentElement.scrollHeight - 4) k = links.findIndex(a => a.getAttribute('href') === '#contact');
-  const a = links[k] || null;
-  if (a === on) return;
-  if (on) { on.classList.remove('on'); on.removeAttribute('aria-current'); }
-  if (a) { a.classList.add('on'); a.setAttribute('aria-current', 'location'); }
-  on = a;
+ const here = location.pathname.replace(/index\.html$/, '');
+ for (const a of document.querySelectorAll('#menu a.l')) {
+  const h = a.getAttribute('href');
+  if (h !== '/' && here.startsWith(h)) { a.classList.add('on'); a.setAttribute('aria-current', 'page'); }
  }
- addEventListener('scroll', () => { if (!tick) { tick = true; requestAnimationFrame(spy); } }, {passive: true});
- addEventListener('resize', spy);
- addEventListener('hashchange', spy);
- spy();
 }
 
 // English / Romanian switch
 const RO = {
+"Website for two sea-view holiday apartments in Costinești: apartment pages, free dates, guest reviews and direct contact by WhatsApp, phone or email.": "Site pentru două apartamente de vacanță cu vedere la mare în Costinești: pagini pentru apartamente, zile libere, recenzii de la oaspeți și contact direct pe WhatsApp, telefon sau email.",
+"The evanbythesea.ro home page": "Pagina principală evanbythesea.ro",
+"Read the project story": "Citește povestea proiectului",
+"Want to see how a project goes?": "Vrei să vezi cum decurge un proiect?",
+"Read the Evan by the Sea story": "Citește povestea Evan by the Sea",
+"Tell me what your business does and I'll reply with ideas, a timeline and a price.": "Spune-mi cu ce se ocupă afacerea ta și îți răspund cu idei, un termen și un preț.",
+"Sites and designs I've made for small businesses. Each one is built to work on phones first.": "Site-uri și machete pe care le-am făcut pentru afaceri mici. Fiecare e gândit întâi pentru telefon.",
+"What I build for small businesses, and how a project goes from the first call to launch.": "Ce construiesc pentru afaceri mici și cum ajunge un proiect de la prima discuție la lansare.",
+"What you get": "Ce primești",
+"Every site starts with the basics in the list. Anything extra is priced in your quote.": "Orice site pornește de la ce e în listă. Orice în plus apare în oferta ta.",
+"Work - YangLabs": "Proiecte - YangLabs",
+"Services - YangLabs": "Servicii - YangLabs",
+"Prices - YangLabs": "Prețuri - YangLabs",
+"About me - YangLabs": "Despre mine - YangLabs",
+"Contact - YangLabs": "Contact - YangLabs",
+"Privacy policy - YangLabs": "Politica de confidențialitate - YangLabs",
+"Evan by the Sea - YangLabs": "Evan by the Sea - YangLabs",
+"A website for two sea-view holiday apartments in Costinești, on the Romanian Black Sea coast.": "Un site pentru două apartamente de vacanță cu vedere la mare în Costinești, pe litoralul Mării Negre.",
+"Client": "Client",
+"Evan by the Sea, holiday apartments": "Evan by the Sea, apartamente de vacanță",
+"What I did": "Ce am făcut",
+"Design, build and launch": "Design, programare și lansare",
+"Languages": "Limbi",
+"Romanian and English": "Română și engleză",
+"Live site": "Site live",
+"The context": "Contextul",
+"Evan by the Sea rents out two apartments, Voyage and Escape, a few steps from the beach in Costinești. Both are listed on Airbnb and Booking.com.": "Evan by the Sea închiriază două apartamente, Voyage și Escape, la câțiva pași de plajă în Costinești. Amândouă sunt listate pe Airbnb și Booking.com.",
+"The owners wanted a site of their own, where guests can see the apartments, check the free dates and get in touch with them directly.": "Proprietarii și-au dorit un site propriu, unde oaspeții să vadă apartamentele, să verifice zilele libere și să îi contacteze direct.",
+"What I built": "Ce am construit",
+"A site in Romanian and English that works as well on a phone as on a laptop.": "Un site în română și engleză care merge la fel de bine pe telefon ca pe laptop.",
+"Each apartment has its own page with photos, size, beds and the full list of what's in it. An availability page shows the free days for each apartment, and every page ends with a way to call, write on WhatsApp or send an email.": "Fiecare apartament are pagina lui, cu poze, suprafață, paturi și lista completă cu ce găsești în el. O pagină de disponibilitate arată zilele libere pentru fiecare apartament, iar fiecare pagină se termină cu un mod de a suna, a scrie pe WhatsApp sau a trimite un email.",
+"What's on the site": "Ce găsești pe site",
+"Apartment pages": "Pagini pentru apartamente",
+"Photos, 47 m², up to 4 guests, the beds and the full list of amenities.": "Poze, 47 m², până la 4 oaspeți, paturile și lista completă de dotări.",
+"Availability": "Disponibilitate",
+"The free days for Voyage and Escape, one click from each apartment.": "Zilele libere pentru Voyage și Escape, la un click de fiecare apartament.",
+"Guest reviews": "Recenzii de la oaspeți",
+"Reviews from Airbnb guests, with their name, the apartment and the month of their stay.": "Recenzii de la oaspeți de pe Airbnb, cu numele lor, apartamentul și luna sejurului.",
+"Things to do": "Ce poți face",
+"Sunrise from the balcony, the beach, the walk to the shipwreck and the festivals nearby.": "Răsăritul de pe balcon, plaja, plimbarea până la epavă și festivalurile din apropiere.",
+"Questions and house rules": "Întrebări și reguli ale casei",
+"Check-in times, parking, smoking, quiet hours and online check-in, answered before guests have to ask.": "Orele de check-in, parcarea, fumatul, orele de liniște și check-in-ul online, cu răspuns înainte ca oaspeții să întrebe.",
+"Direct contact": "Contact direct",
+"WhatsApp, phone and email on every page, plus a WhatsApp button that stays on screen.": "WhatsApp, telefon și email pe fiecare pagină, plus un buton de WhatsApp care rămâne pe ecran.",
+"Coming soon": "În curând",
+"A page for the owners' next places: a glamping and a third apartment in Schitu.": "O pagină pentru următoarele locuri ale proprietarilor: un glamping și un al treilea apartament în Schitu.",
+"Legal pages": "Pagini legale",
+"Privacy policy, legal information and the ANPC link that a Romanian business needs.": "Politica de confidențialitate, informațiile legale și linkul ANPC de care are nevoie o afacere din România.",
+"Want a site like this?": "Vrei un site ca acesta?",
+"Tell me about your place and I'll reply with ideas, a timeline and a price.": "Spune-mi despre locul tău și îți răspund cu idei, un termen și un preț.",
+"The evanbythesea.ro home page on a laptop: the heading Your seaside escape, ratings from Airbnb and Booking.com, and photos of the apartment and the sea": "Pagina principală evanbythesea.ro pe laptop: titlul Your seaside escape, notele de pe Airbnb și Booking.com și poze cu apartamentul și marea",
+"The page for the Escape apartment: size, guests, sea view, parking and a large photo of the room with the canopy bed": "Pagina apartamentului Escape: suprafață, oaspeți, vedere la mare, parcare și o poză mare cu camera cu patul cu baldachin",
+"The evanbythesea.ro home page on a phone": "Pagina principală evanbythesea.ro pe telefon",
 "YangLabs home": "YangLabs, pagina principală",
 "Bucharest, Romania": "București, România",
 "See it live": "Vezi site-ul live",
@@ -288,7 +333,6 @@ const RO = {
 "sites in both": "site-uri în ambele limbi",
 "Recent work": "Proiecte recente",
 "A few things I've designed and built lately, from rental booking sites to design proposals.": "Câteva lucruri pe care le-am proiectat și construit recent, de la site-uri de rezervări pentru cazări la propuneri de design.",
-"Website for holiday apartments in Costinești: photo galleries, room pages and a booking request form, built to work on phones.": "Site pentru apartamente de vacanță în Costinești: galerii foto, pagini pentru camere și formular de cerere de rezervare, făcut să meargă pe telefon.",
 "Website · Rentals · Costinești": "Site · Închirieri · Costinești",
 "Design · Accommodation": "Design · Cazare",
 "Guesthouse website proposals": "Propuneri de site-uri pentru pensiuni",
@@ -381,12 +425,15 @@ function translate(lang) {
  }
  document.documentElement.lang = lang;
  const M = MSG[lang];
- document.getElementById('fWa').href = document.getElementById('cWa').href = 'https://wa.me/40799029358?text=' + encodeURIComponent(M.wa);
- document.getElementById('cMail').href = 'mailto:contact@yanglabs.ro?subject=' + encodeURIComponent(M.subject) + '&body=' + encodeURIComponent(M.body);
- document.title = lang === 'ro' ? RO['YangLabs - Place where ideas become websites'] : 'YangLabs - Place where ideas become websites';
+ const waHref = 'https://wa.me/40799029358?text=' + encodeURIComponent(M.wa);
+ for (const id of ['fWa', 'cWa']) { const el = document.getElementById(id); if (el) el.href = waHref; }
+ const mail = document.getElementById('cMail');
+ if (mail) mail.href = 'mailto:contact@yanglabs.ro?subject=' + encodeURIComponent(M.subject) + '&body=' + encodeURIComponent(M.body);
+ document.title = lang === 'ro' ? (RO[enTitle] || enTitle) : enTitle;
  langBtn.setAttribute('aria-checked', lang === 'ro' ? 'true' : 'false');
 }
 const langBtn = document.getElementById('lang');
+const enTitle = document.title;
 let lang = 'en';
 try { lang = localStorage.getItem('lang') || ((navigator.language || '').toLowerCase().startsWith('ro') ? 'ro' : 'en'); } catch (e) {}
 translate(lang);

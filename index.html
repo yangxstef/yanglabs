@@ -4,57 +4,29 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>YangLabs - Place where ideas become websites</title>
-<link rel="icon" type="image/png" sizes="48x48" href="/images/fav48.png">
-<link rel="icon" type="image/png" sizes="32x32" href="/images/fav32.png">
-<link rel="apple-touch-icon" href="/images/fav180.png">
-<meta name="claude:search" content="Personal portfolio website for Stefan, a freelance web developer who runs yanglabs and builds websites for small businesses. Visitors see a photo of Stefan, a YangLabs title that crumbles into dust falling down the screen as they scroll, a person coding on a laptop, selected projects such as holiday apartment booking sites, an English and Romanian switch, a prices section with simple sites from 200 EUR, a review, an FAQ, a scroll-through four-step process with examples and a contact section. Drifting light and code symbols. Bold cobalt blue, white and pink, one-page portfolio.">
-<meta name="description" content="Stefan builds fast, clear websites for small businesses, in English and Romanian. Simple websites start from 200 EUR. Call, WhatsApp or email.">
+<meta name="description" content="Stefan builds websites for small businesses, in English and Romanian. Simple websites start from 200 EUR. Call, WhatsApp or email.">
 <link rel="canonical" href="https://yanglabs.ro/">
 <meta property="og:title" content="YangLabs - Place where ideas become websites">
-<meta property="og:description" content="Stefan builds fast, clear websites for small businesses, in English and Romanian. Simple websites start from 200 EUR. Call, WhatsApp or email.">
+<meta property="og:description" content="Stefan builds websites for small businesses, in English and Romanian. Simple websites start from 200 EUR. Call, WhatsApp or email.">
 <meta property="og:url" content="https://yanglabs.ro/">
-<meta property="og:type" content="website">
-<meta property="og:image" content="https://yanglabs.ro/og-image.jpg">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="YangLabs logo">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://yanglabs.ro/og-image.jpg">
+<!--@head-->
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfessionalService","name":"YangLabs","url":"https://yanglabs.ro/","logo":"https://yanglabs.ro/images/fav180.png","image":"https://yanglabs.ro/og-image.jpg","description":"Websites for small businesses, in English and Romanian.","email":"contact@yanglabs.ro","telephone":"+40799029358","founder":{"@type":"Person","name":"Stefan Popa","jobTitle":"CEO"},"areaServed":"RO","address":{"@type":"PostalAddress","addressLocality":"Bucharest","addressCountry":"RO"},"priceRange":"from 200 EUR"}</script>
-<link rel="preload" href="/fonts/archivo-se-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/fonts/plex-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="styles.css">
 </head>
 <body>
 
-<nav id="nav">
- <div class="wrap">
-  <a class="logo" href="#top" aria-label="YangLabs home"><img src="images/logo-mark.webp" alt="" width="56" height="38"></a>
-  <div class="menu" id="menu">
-   <a class="l" href="#work">Work</a>
-   <a class="l" href="#about">About me</a>
-   <a class="l" href="#how">How I work</a>
-   <a class="l" href="#services">Services</a>
-   <a class="l" href="#prices">Prices</a>
-   <a class="l" href="#faq">FAQ</a>
-   <a class="l cta" href="#contact">Get in touch</a>
-  </div>
-  <button class="lang" id="lang" type="button" role="switch" aria-checked="false" aria-label="Română / English"><span>EN</span><span>RO</span><i></i></button>
-  <button class="burger" id="burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="Menu"><i></i><i></i><i></i></button>
- </div>
-</nav>
+<!--@nav-->
 
 <header class="hero band" id="top">
  <div class="brand"><span>YangLabs</span><canvas id="dust" aria-hidden="true"></canvas></div>
  <canvas id="fall" aria-hidden="true"></canvas>
  <div class="wrap">
   <div>
-   <span class="hi"><img src="images/stefan-avatar-72.webp" alt="" width="36" height="36">Hi, I'm Stefan</span>
+   <span class="hi"><img src="/images/stefan-avatar-72.webp" alt="" width="36" height="36">Hi, I'm Stefan</span>
    <h1>I build websites for small businesses.</h1>
    <p>I design and code websites for small businesses: guesthouses, holiday rentals and local shops. I run <b>yanglabs</b>, my web studio, and I work directly with owners from the first sketch to launch day.</p>
    <div class="btns">
-    <a class="btn p" href="#work">See my work</a>
-    <a class="btn s" href="#contact">Start a project</a>
+    <a class="btn p" href="/work/">See my work</a>
+    <a class="btn s" href="/contact/">Start a project</a>
    </div>
    <div class="facts">
     <div><b>Websites</b>for shops, salons, rentals</div>
@@ -121,13 +93,14 @@
  </div>
 </header>
 
+
 <main>
 <section class="band" id="work">
  <div class="wrap">
   <h2>Recent work</h2>
   <p class="lead">A few things I've designed and built lately, from rental booking sites to design proposals.</p>
   <div class="grid" id="projects"></div>
-  <p class="more">Like what you see? <a href="#contact">Let's build yours</a></p>
+  <p class="more">Want to see how a project goes? <a href="/work/evanbythesea/">Read the Evan by the Sea story</a></p>
  </div>
 </section>
 
@@ -140,176 +113,17 @@
  </div>
 </section>
 
-<section class="band" id="about">
- <div class="wrap about">
-  <img src="images/stefan.webp" srcset="images/stefan-480.webp 480w, images/stefan.webp 880w" sizes="(max-width: 820px) 90vw, 450px" alt="Stefan smiling, in a black shirt, outdoors" width="880" height="1100" loading="lazy" decoding="async">
-  <div>
-   <p class="who"><b>Stefan Popa</b><i aria-hidden="true"></i><span>CEO</span></p>
-   <p class="loc"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z" fill="currentColor"/></svg><span>Bucharest, Romania</span></p>
-   <h2>The person behind yanglabs</h2>
-   <p class="lead">I'm Stefan. When you work with yanglabs, you work with me: I'm the one who listens to what your business needs, designs the pages and writes the code.</p>
-   <p>I like working with small businesses because I talk to the owner directly and every page has a clear job: show what you offer and make it easy to contact you.</p>
-   <p>I build sites in English and Romanian, and I keep things simple to explain, simple to update and quick to load.</p>
-  </div>
- </div>
-</section>
-
-<section class="how" id="how">
- <div class="how-track" id="howTrack">
-  <div class="how-pin band">
-   <div class="wrap how-grid">
-    <div>
-     <h2>How I work</h2>
-     <p class="lead">You talk to me the whole way through. No account managers, no hand-offs. Scroll to walk through a project.</p>
-     <ol class="steps" id="steps"></ol>
-    </div>
-    <div class="ex" id="ex">
-     <div class="exi">
-      <div class="panel">
-       <div class="bub me">Tell me about your business. Who are your customers?</div>
-       <div class="bub you">A small guesthouse. Mostly couples on weekend trips.</div>
-       <div class="bub me">What should the site do for you?</div>
-       <div class="bub you">Show the rooms and get booking requests without phone calls.</div>
-       <div class="brief"><b>Project brief</b>4 pages: home, rooms, location, contact. Booking request form. Romanian and English.</div>
-      </div>
-      <span class="cap">Example: the first call, turned into a one-page brief.</span>
-     </div>
-     <div class="exi">
-      <div class="panel">
-       <div class="wires">
-        <div class="wire">Home<i class="img"></i><i></i><i style="width:70%"></i><i class="b"></i></div>
-        <div class="wire">Rooms<i class="img"></i><i class="img"></i><i style="width:60%"></i></div>
-        <div class="wire">Contact<i></i><i></i><i></i><i style="height:40px"></i><i class="b"></i></div>
-       </div>
-       <div class="ok"><span>Clickable mock-up</span><span>Your feedback in one round</span></div>
-      </div>
-      <span class="cap">Example: page sketches you can click through before any code.</span>
-     </div>
-     <div class="exi">
-      <div class="panel">
-       <div class="code">
-<pre><em>&lt;form</em> <u>id</u>="booking"<em>&gt;</em>
-  <em>&lt;input</em> <u>type</u>="date" <u>name</u>="checkin"<em>&gt;</em>
-  <em>&lt;input</em> <u>type</u>="date" <u>name</u>="checkout"<em>&gt;</em>
-  <em>&lt;select</em> <u>name</u>="room"<em>&gt;</em>…<em>&lt;/select&gt;</em>
-  <em>&lt;button&gt;</em>Request booking<em>&lt;/button&gt;</em>
-<em>&lt;/form&gt;</em></pre>
-        <div class="phone"><i class="img"></i><i></i><i style="width:70%"></i><i></i><i></i><i class="b"></i></div>
-       </div>
-       <div class="ok"><span>Tested on real phones</span><span>Fast to load</span><span>Forms connected</span></div>
-      </div>
-      <span class="cap">Example: the booking form, built and checked on a phone.</span>
-     </div>
-     <div class="exi">
-      <div class="panel">
-       <div class="bar">https://yourbusiness.ro <b>Live</b></div>
-       <div class="live"><span>Your site is online</span><strong>Customers can reach you from today.</strong></div>
-       <ul class="checks"><li>Domain and HTTPS set up</li><li>Sitemap sent to Google</li><li>Contact form tested</li><li>Changes whenever you need</li></ul>
-      </div>
-      <span class="cap">Example: launch day checklist.</span>
-     </div>
-    </div>
-   </div>
-  </div>
- </div>
-</section>
-
-<section class="band" id="services">
- <div class="wrap svc">
-  <div>
-   <h2>What I can build for you</h2>
-   <p class="lead">Most of my clients are small businesses, like holiday rentals and guesthouses, that want customers to call, message or send a booking request.</p>
-   <p>Every site I hand over works on phones first, is easy for you to update, and has page titles and a sitemap set up for Google.</p>
-  </div>
-  <ul id="svc"></ul>
- </div>
-</section>
-
-<section class="band prices" id="prices">
- <div class="wrap pr">
-  <div>
-   <h2>Prices</h2>
-   <p class="lead">Clear prices, agreed before any work starts.</p>
-  </div>
-  <div class="price">
-   <span class="pl">Simple web development</span>
-   <span class="pf">starts from</span>
-   <strong>200 EUR</strong>
-   <ul class="inc">
-    <li>Works on phones first</li>
-    <li>Domain and HTTPS set up</li>
-    <li>Page titles and sitemap for Google</li>
-    <li>Call and WhatsApp buttons</li>
-   </ul>
-   <p>The final price depends on what your site needs. Tell me about your project and I'll send you an exact quote.</p>
-   <a class="btn p" href="#contact">Get a quote</a>
-  </div>
- </div>
-</section>
-
-<section class="band faq" id="faq">
- <div class="wrap fq">
-  <div>
-   <h2>Questions</h2>
-   <p class="lead">The things people usually ask before we start.</p>
-  </div>
-  <div class="qs" id="qs">
-   <details open><summary>What do I need to get started?</summary><p>A few words about your business and what you want the site to do. Logo, photos and texts help, but we can sort those out together.</p></details>
-   <details><summary>How long does it take?</summary><p>It depends on how many pages and features you need. You get a timeline together with the quote, before any work starts.</p></details>
-   <details><summary>Is 200 EUR the final price?</summary><p>200 EUR is where a simple site starts. You get an exact price for your project before we begin, with no surprises later.</p></details>
-   <details><summary>Do I own the domain and the site?</summary><p>Yes. The domain is registered in your name and the site is yours.</p></details>
-   <details><summary>Can I change things after launch?</summary><p>Yes. Send me what you want changed and I'll update it.</p></details>
-   <details><summary>Can the site be in English and Romanian?</summary><p>Yes, I build sites in both languages, with a switch like the one at the top of this page.</p></details>
-  </div>
- </div>
-</section>
-
-<section class="band contact" id="contact">
+<section class="band next">
  <div class="wrap">
   <div>
    <h2>Have a project in mind?</h2>
-   <p>Tell me what your business does and what you want the site to do. I'll reply with ideas, a timeline and a price.</p>
+   <p>Tell me what your business does and I'll reply with ideas, a timeline and a price.</p>
   </div>
-  <div class="card">
-   <a class="cb call" id="cCall" href="tel:+40799029358"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg><span>Call me</span></a>
-   <a class="cb wa" id="cWa" href="https://wa.me/40799029358"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.25-.12-1.5-.73-1.7-.82s-.4-.12-.56.13-.64.8-.78.97-.29.19-.54.06a6.7 6.7 0 0 1-3.3-2.9c-.25-.43.25-.4.71-1.33a.45.45 0 0 0 0-.42c-.06-.12-.56-1.35-.77-1.85s-.41-.42-.56-.43h-.48a.92.92 0 0 0-.67.31 2.8 2.8 0 0 0-.87 2.08 4.9 4.9 0 0 0 1 2.6 11.2 11.2 0 0 0 4.3 3.8c1.6.69 2.2.75 3 .63a2.6 2.6 0 0 0 1.7-1.2 2.1 2.1 0 0 0 .15-1.2c-.06-.1-.23-.17-.48-.29z"/></svg><span>Message on WhatsApp</span></a>
-   <a class="cb mail" id="cMail" href="mailto:contact@yanglabs.ro"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><span>Send an email</span></a>
-  </div>
- </div>
-</section>
-
-<section class="band privacy" id="privacy" aria-labelledby="privacy-h">
- <div class="wrap pv">
-  <h2 id="privacy-h">Privacy policy</h2>
-  <p class="upd">Last updated: 21 December 2026</p>
-   <h3>Who handles your data</h3>
-   <p>Stefan, who runs yanglabs. You can reach me at contact@yanglabs.ro or 0799 029 358.</p>
-   <h3>What I collect</h3>
-   <p>Only what you send me yourself when you call, write on WhatsApp or send an email: your name, phone number, email address and what you tell me about your project.</p>
-   <h3>Why I use it</h3>
-   <p>To reply to you, send you a quote and, if we work together, build your website. The legal basis is taking steps at your request before a contract (GDPR art. 6(1)(b)).</p>
-   <h3>How long I keep it</h3>
-   <p>If we don't start a project, I delete your messages and details within 12 months of our last contact. If we work together, I keep them for as long as the project and the law require.</p>
-   <h3>Who else sees it</h3>
-   <p>I don't sell or share your data. Messages reach me through the services you choose: WhatsApp (Meta), email (Cloudflare email forwarding and Gmail) and your phone operator. The site is hosted on Cloudflare.</p>
-   <h3>Cookies and tracking</h3>
-   <p>This site uses no cookies, no analytics and no tracking. It only saves your language choice (English or Romanian) in your own browser.</p>
-   <h3>Your rights</h3>
-   <p>You can ask me to see, correct or delete your data, to limit how I use it, or to object to it, by writing to contact@yanglabs.ro. If you think I've handled your data wrongly, you can complain to ANSPDCP, the Romanian data protection authority, at dataprotection.ro.</p>
-  <a class="btn p" href="#top">Close</a>
+  <a class="btn p" href="/contact/">Get in touch</a>
  </div>
 </section>
 </main>
 
-<footer class="band">
- <div class="wrap">
-  <span>© <span id="yr">2026</span> Stefan Popa · yanglabs · <span>Bucharest, Romania</span></span>
-  <span class="fl"><a href="tel:+40799029358">0799&nbsp;029&nbsp;358</a><a href="mailto:contact@yanglabs.ro">contact@yanglabs.ro</a><a href="#privacy">Privacy policy</a><a href="#top">Back to top ↑</a></span>
- </div>
-</footer>
-
-<a class="fwa" id="fWa" href="https://wa.me/40799029358" aria-label="Message on WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.25-.12-1.5-.73-1.7-.82s-.4-.12-.56.13-.64.8-.78.97-.29.19-.54.06a6.7 6.7 0 0 1-3.3-2.9c-.25-.43.25-.4.71-1.33a.45.45 0 0 0 0-.42c-.06-.12-.56-1.35-.77-1.85s-.41-.42-.56-.43h-.48a.92.92 0 0 0-.67.31 2.8 2.8 0 0 0-.87 2.08 4.9 4.9 0 0 0 1 2.6 11.2 11.2 0 0 0 4.3 3.8c1.6.69 2.2.75 3 .63a2.6 2.6 0 0 0 1.7-1.2 2.1 2.1 0 0 0 .15-1.2c-.06-.1-.23-.17-.48-.29z"/></svg></a>
-
-<script type="module" src="/script.js"></script>
+<!--@footer-->
 </body>
 </html>
