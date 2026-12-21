@@ -47,14 +47,53 @@ const svc = [
 ];
 document.getElementById('svc').innerHTML = svc.map(s=>`<li><span class="dot"></span><div><b>${s[0]}</b><span>${s[1]}</span></div></li>`).join('');
 
-// calendar grid on the monitor
-const cal = document.getElementById('cal');
-let g = '';
-for (let r=0;r<5;r++) for (let c=0;c<5;c++) {
- const on = (r*5+c)===12;
- g += `<rect x="${380+c*25}" y="${142+r*23}" width="20" height="18" rx="4" ${on?'fill="#1d3fd6"':''}/>`;
+const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+// code typing itself onto the laptop screen
+{
+ const T = '#ff7cc8', A = '#ffd36e', S = '#8ee6b0', X = '#e6eaff', C = '#7f8bd6';
+ const L = [
+  [['<!-- your new website -->', C]],
+  [['<header ', T], ['class', A], ['=', X], ['"hero"', S], ['>', T]],
+  [['  <h1>', T], ['Your business', X], ['</h1>', T]],
+  [['  <p>', T], ['Book your stay today', X], ['</p>', T]],
+  [['  <a ', T], ['href', A], ['=', X], ['"#book"', S], ['>', T], ['Book now', X], ['</a>', T]],
+  [['</header>', T]],
+  [['<form ', T], ['id', A], ['=', X], ['"booking"', S], ['>', T]],
+  [['  <input ', T], ['type', A], ['=', X], ['"date"', S], ['>', T]],
+  [['  <button>', T], ['Request', X], ['</button>', T]],
+  [['</form>', T]]
+ ];
+ const esc = t => t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/ /g, '\u00a0');
+ const lens = L.map(l => l.reduce((a, s) => a + s[0].length, 0));
+ const total = lens.reduce((a, b) => a + b, 0);
+ const code = document.getElementById('code'), toast = document.getElementById('toast'), art = document.getElementById('art');
+ function render(n) {
+  let h = '', left = n;
+  for (let i = 0; i < L.length; i++) {
+   const y = 134 + i * 15;
+   h += `<text x="298" y="${y}" fill="#4a5599">${i + 1}</text>`;
+   if (left <= 0 && i > 0) break;
+   let t = '';
+   for (const [txt, col] of L[i]) { if (left <= 0) break; const part = txt.slice(0, left); left -= part.length; t += `<tspan fill="${col}">${esc(part)}</tspan>`; }
+   const done = left > 0 || i === L.length - 1;
+   if (!done || n >= total) { h += `<text x="316" y="${y}">${t}<tspan class="cur" fill="#ff7cc8">▍</tspan></text>`; break; }
+   h += `<text x="316" y="${y}">${t}</text>`;
+  }
+  code.innerHTML = h;
+ }
+ if (reduceMotion) { render(total); }
+ else {
+  let n = 0, wait = 0, on = true;
+  new IntersectionObserver(e => { on = e[0].isIntersecting; }).observe(art);
+  setInterval(() => {
+   if (!on || document.hidden) return;
+   if (wait > 0) { wait--; if (!wait) { toast.classList.remove('on'); n = 0; } return; }
+   n++;
+   render(n);
+   if (n >= total) { toast.classList.add('on'); wait = 60; }
+  }, 55);
+ }
 }
-cal.innerHTML = g;
 
 // YangLabs title that turns to dust as you scroll
 const cv = document.getElementById('dust'), cx = cv.getContext('2d');
@@ -150,7 +189,7 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
  }
  // Gentle fade-up for blocks as they scroll into view
  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), {threshold: .12});
- document.querySelectorAll('.proj, .rq, .qs details, .fq>div:first-child, .about img, .about>div, .svc li, .svc>div, .price, .pr>div:first-child, .contact .card, .contact .wrap>div:first-child, #work h2, #work .lead').forEach((el, k) => {
+ document.querySelectorAll('.proj, .rq, .qs details, section h2:not(#work h2), .how .lead, .fq>div:first-child, .about img, .about>div, .svc li, .svc>div, .price, .pr>div:first-child, .contact .card, .contact .wrap>div:first-child, #work h2, #work .lead').forEach((el, k) => {
   el.classList.add('rv'); el.style.transitionDelay = (k % 3) * 0.08 + 's'; io.observe(el);
  });
 }
@@ -221,7 +260,6 @@ const RO = {
 "right on your website": "direct pe site-ul tău",
 "English & Romanian": "Engleză și română",
 "sites in both": "site-uri în ambele limbi",
-"a booking site, live": "un site de rezervări, live",
 "where the sites get made": "unde se fac site-urile",
 "Recent work": "Proiecte recente",
 "A few things I've designed and built lately, from rental booking sites to design proposals.": "Câteva lucruri pe care le-am proiectat și construit recent, de la site-uri de rezervări pentru cazări la propuneri de design.",
@@ -286,7 +324,8 @@ const RO = {
 "Phone": "Telefon",
 "Websites for small businesses": "Site-uri pentru afaceri mici",
 "Stefan smiling, in a black shirt, outdoors": "Stefan zâmbind, în cămașă neagră, în aer liber",
-"Illustration of Stefan's desk: a monitor showing a booking website, a lamp, a plant and a coffee mug": "Ilustrație cu biroul lui Stefan: un monitor cu un site de rezervări, o lampă, o plantă și o cană de cafea",
+"Illustration of Stefan typing on a laptop while code appears on the screen": "Ilustrație cu Stefan scriind la laptop, în timp ce codul apare pe ecran",
+"✓ Site is live": "✓ Site-ul e live",
 "Menu": "Meniu",
 "Stefan, web developer": "Stefan, dezvoltator web"
 };

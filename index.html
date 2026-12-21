@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Stefan, web developer</title>
-<meta name="claude:search" content="Personal portfolio website for Stefan, a freelance web developer who runs yanglabs and builds websites for small businesses. Visitors see a photo of Stefan, a YangLabs title that crumbles into dust falling down the screen as they scroll, a desk illustration, selected projects such as holiday apartment booking sites, an English and Romanian switch, a prices section with simple sites from 200 EUR, a review, an FAQ, a scroll-through four-step process with examples and a contact section. Drifting light and code symbols in the background. Bold cobalt blue, white and pink, one-page portfolio.">
+<meta name="claude:search" content="Personal portfolio website for Stefan, a freelance web developer who runs yanglabs and builds websites for small businesses. Visitors see a photo of Stefan, a YangLabs title that crumbles into dust falling down the screen as they scroll, a person typing code on a laptop, selected projects such as holiday apartment booking sites, an English and Romanian switch, a prices section with simple sites from 200 EUR, a review, an FAQ, a scroll-through four-step process with examples and a contact section. Drifting light and code symbols in the background. Bold cobalt blue, white and pink, one-page portfolio.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;700;800&display=swap">
 <link rel="stylesheet" href="styles.css">
@@ -46,79 +46,64 @@
    </div>
   </div>
 
-  <!-- Illustration: the desk -->
-  <svg viewBox="0 0 640 470" role="img" aria-label="Illustration of Stefan's desk: a monitor showing a booking website, a lamp, a plant and a coffee mug">
+  <!-- Illustration: typing on a laptop -->
+  <svg id="art" viewBox="0 0 640 470" role="img" aria-label="Illustration of Stefan typing on a laptop while code appears on the screen">
    <defs>
     <linearGradient id="wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2f55ff"/><stop offset="1" stop-color="#1d3fd6"/></linearGradient>
-    <linearGradient id="scr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#e8ecff"/></linearGradient>
-    <radialGradient id="glow" cx=".2" cy=".15" r=".8"><stop offset="0" stop-color="#ffe9a8" stop-opacity=".55"/><stop offset="1" stop-color="#ffe9a8" stop-opacity="0"/></radialGradient>
+    <radialGradient id="glow" cx=".62" cy=".4" r=".6"><stop offset="0" stop-color="#9fd0ff" stop-opacity=".45"/><stop offset="1" stop-color="#9fd0ff" stop-opacity="0"/></radialGradient>
     <clipPath id="frame"><rect width="640" height="470" rx="24"/></clipPath>
-    <clipPath id="mon"><rect x="150" y="70" width="380" height="236" rx="10"/></clipPath>
+    <clipPath id="scrc"><rect x="292" y="96" width="300" height="196" rx="6"/></clipPath>
    </defs>
    <g clip-path="url(#frame)">
    <rect width="640" height="470" fill="url(#wall)"/>
-   <!-- window far back -->
-   <rect x="400" y="0" width="220" height="150" rx="14" fill="#4a6bff" opacity=".45"/>
-   <circle class="bob" cx="560" cy="44" r="20" fill="#ffd6ef" opacity=".9"/>
-   <path d="M400 130 q40-30 80-10 t90-12 t50 6 v36 h-220z" fill="#3a5cf0" opacity=".7"/>
-   <!-- lamp glow -->
-   <ellipse cx="160" cy="200" rx="300" ry="230" fill="url(#glow)"/>
+   <!-- window -->
+   <rect x="24" y="0" width="190" height="140" rx="14" fill="#4a6bff" opacity=".45"/>
+   <circle class="bob" cx="70" cy="46" r="20" fill="#ffd6ef" opacity=".9"/>
+   <path d="M24 120 q40-28 80-10 t110-8 v38 h-190z" fill="#3a5cf0" opacity=".7"/>
+   <!-- screen glow -->
+   <ellipse class="glw" cx="410" cy="200" rx="260" ry="200" fill="url(#glow)"/>
    <!-- desk -->
-   <rect x="0" y="370" width="640" height="100" fill="#10237a"/>
-   <rect x="0" y="362" width="640" height="14" rx="3" fill="#ff7cc8"/>
-   <rect x="0" y="376" width="640" height="10" fill="#0b1650" opacity=".55"/>
-   <!-- monitor stand -->
-   <path d="M318 306 h44 l10 50 h-64z" fill="#c9d2f5"/>
-   <path d="M340 306 h22 l10 50 h-32z" fill="#a9b4e6"/>
-   <rect x="280" y="352" width="120" height="12" rx="6" fill="#e6eaff"/>
-   <!-- monitor -->
-   <rect x="138" y="58" width="404" height="260" rx="18" fill="#0b1650"/>
-   <rect x="138" y="58" width="404" height="6" rx="3" fill="#3a5cf0"/>
-   <g clip-path="url(#mon)">
-    <rect x="150" y="70" width="380" height="236" fill="url(#scr)"/>
-    <rect x="150" y="70" width="380" height="26" fill="#1d3fd6"/>
-    <circle cx="164" cy="83" r="4" fill="#ff7cc8"/><circle cx="178" cy="83" r="4" fill="#fff" opacity=".7"/><circle cx="192" cy="83" r="4" fill="#fff" opacity=".7"/>
-    <rect x="218" y="78" width="160" height="10" rx="5" fill="#fff" opacity=".25"/>
-    <!-- hero image of an apartment -->
-    <rect x="166" y="108" width="186" height="110" rx="8" fill="#ffd6ef"/>
-    <path d="M166 190 l50-38 l40 26 l36-24 l60 44 v20 h-186z" fill="#ff7cc8"/>
-    <rect x="236" y="126" width="38" height="30" rx="3" fill="#fff"/>
-    <rect x="254" y="126" width="2" height="30" fill="#ffd6ef"/>
-    <circle cx="326" cy="128" r="10" fill="#fff"/>
-    <!-- text lines -->
-    <rect x="166" y="230" width="150" height="12" rx="4" fill="#111326"/>
-    <rect x="166" y="250" width="120" height="8" rx="4" fill="#9aa3cc"/>
-    <rect x="166" y="266" width="90" height="26" rx="8" fill="#1d3fd6"/>
-    <!-- calendar -->
-    <rect x="368" y="108" width="146" height="184" rx="10" fill="#fff" stroke="#dfe3f5"/>
-    <rect x="380" y="120" width="70" height="9" rx="4" fill="#111326"/>
-    <g fill="#e3e8ff" id="cal"></g>
-    <rect x="380" y="262" width="122" height="20" rx="6" fill="#ff7cc8"/>
+   <rect x="0" y="352" width="640" height="118" fill="#10237a"/>
+   <rect x="0" y="344" width="640" height="14" rx="3" fill="#ff7cc8"/>
+   <rect x="0" y="358" width="640" height="10" fill="#0b1650" opacity=".55"/>
+   <g transform="translate(-34 0)">
+   <!-- laptop screen -->
+   <rect x="280" y="84" width="324" height="220" rx="14" fill="#0b1650"/>
+   <rect x="280" y="84" width="324" height="5" rx="2" fill="#3a5cf0"/>
+   <g clip-path="url(#scrc)">
+    <rect x="292" y="96" width="300" height="196" fill="#111a4d"/>
+    <rect x="292" y="96" width="300" height="20" fill="#1a2566"/>
+    <circle cx="304" cy="106" r="3.5" fill="#ff7cc8"/><circle cx="316" cy="106" r="3.5" fill="#ffd36e"/><circle cx="328" cy="106" r="3.5" fill="#56d394"/>
+    <rect x="346" y="101" width="64" height="10" rx="3" fill="#2a3680"/>
+    <text x="352" y="109.5" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="8" fill="#a9b4ff">index.html</text>
+    <g id="code" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11.5" xml:space="preserve"></g>
    </g>
-   <text x="340" y="42" text-anchor="middle" font-family="Archivo, sans-serif" font-weight="700" font-size="15" fill="#ffffff">a booking site, live</text>
-   <path d="M340 48 v8" stroke="#fff" stroke-width="2"/>
-   <!-- lamp -->
-   <rect x="58" y="352" width="70" height="12" rx="6" fill="#e6eaff"/>
-   <path d="M90 352 L72 230 L120 168" stroke="#e6eaff" stroke-width="8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-   <path d="M96 150 l52-20 l18 46 l-70 10z" fill="#ff7cc8"/>
-   <path d="M120 142 l28-12 l18 46 l-30 4z" fill="#e05aa8"/>
-   <circle cx="72" cy="230" r="7" fill="#c9d2f5"/>
-   <!-- plant -->
-   <path d="M30 300 q-26-40 4-80 q10 40-4 80z" fill="#3fbf7f"/>
-   <path d="M36 300 q10-60 46-74 q-6 50-46 74z" fill="#2ea36a"/>
-   <path d="M34 300 q-40-20-34-52 q30 14 34 52z" fill="#56d394"/>
-   <path d="M14 296 h44 l-6 60 h-32z" fill="#ffffff"/>
-   <path d="M38 296 h20 l-6 60 h-14z" fill="#dfe3f5"/>
+   <!-- "live" toast -->
+   <g id="toast" class="toast"><rect x="468" y="58" width="124" height="34" rx="17" fill="#ff7cc8"/><text x="530" y="80" text-anchor="middle" font-family="Archivo, sans-serif" font-weight="800" font-size="14" fill="#111326">✓ Site is live</text></g>
+   <!-- laptop base -->
+   <path d="M262 304 h360 l26 40 h-412z" fill="#c9d2f5"/>
+   <path d="M262 304 h360 l4 6 h-368z" fill="#e6eaff"/>
+   <g fill="#a9b4e6"><rect x="300" y="314" width="284" height="5" rx="2"/><rect x="294" y="322" width="296" height="5" rx="2"/><rect x="288" y="330" width="308" height="5" rx="2"/></g>
+   </g>
    <!-- mug -->
-   <path d="M432 322 h40 v34 a8 8 0 0 1 -8 8 h-24 a8 8 0 0 1 -8 -8z" fill="#ffffff"/>
-   <path d="M456 322 h16 v34 a8 8 0 0 1 -8 8 h-8z" fill="#dfe3f5"/>
-   <path d="M472 330 q14 0 14 12 t-14 12" stroke="#ffffff" stroke-width="5" fill="none"/>
-   <path class="steam" d="M444 314 q-6-10 0-18 M458 314 q-6-10 0-18" stroke="#ffffff" stroke-opacity=".6" stroke-width="3" fill="none" stroke-linecap="round"/>
-   <!-- keyboard -->
-   <rect x="232" y="384" width="200" height="22" rx="6" fill="#c9d2f5"/>
-   <rect x="232" y="384" width="200" height="6" rx="3" fill="#e6eaff"/>
+   <path d="M594 304 h34 v32 a8 8 0 0 1 -8 8 h-18 a8 8 0 0 1 -8 -8z" fill="#ffffff"/>
+   <path d="M614 304 h14 v32 a8 8 0 0 1 -8 8 h-6z" fill="#dfe3f5"/>
+   <path class="steam" d="M604 296 q-6-10 0-18 M616 296 q-6-10 0-18" stroke="#ffffff" stroke-opacity=".6" stroke-width="3" fill="none" stroke-linecap="round"/>
+   <!-- person, seen from behind -->
+   <path d="M110 392 Q200 360 330 334" stroke="#1b1d33" stroke-width="30" fill="none" stroke-linecap="round"/>
+   <g class="hand h1"><ellipse cx="338" cy="332" rx="15" ry="10" fill="#f1c39f"/></g>
+   <path d="M40 470 C40 400 70 372 150 366 C230 372 262 400 262 470z" fill="#111326"/>
+   <path d="M150 366 C230 372 262 400 262 470 h-40 C222 420 200 386 150 380z" fill="#23264a"/>
+   <path d="M236 392 Q330 372 420 334" stroke="#23264a" stroke-width="30" fill="none" stroke-linecap="round"/>
+   <g class="hand h2"><ellipse cx="428" cy="332" rx="15" ry="10" fill="#f1c39f"/></g>
+   <rect x="134" y="330" width="34" height="40" rx="12" fill="#e6b08a"/>
+   <ellipse cx="108" cy="306" rx="8" ry="12" fill="#f1c39f"/>
+   <ellipse cx="194" cy="306" rx="8" ry="12" fill="#f1c39f"/>
+   <circle cx="151" cy="298" r="44" fill="#3b2418"/>
+   <path d="M108 290 q6-44 44-48 q40 2 44 46 q-10-22-22-26 q-6 10-22 6 q-16 6-26-4 q-12 6-18 26z" fill="#4e3021"/>
+   <path d="M120 262 q14-14 30-10 M156 252 q16-4 26 10" stroke="#6b4430" stroke-width="4" fill="none" stroke-linecap="round"/>
    </g>
-   <text x="332" y="440" text-anchor="middle" font-family="Archivo, sans-serif" font-weight="700" font-size="15" fill="#c3ccff">where the sites get made</text>
+   <text x="470" y="430" text-anchor="middle" font-family="Archivo, sans-serif" font-weight="700" font-size="15" fill="#c3ccff">where the sites get made</text>
   </svg>
  </div>
 </header>

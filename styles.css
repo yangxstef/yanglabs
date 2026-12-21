@@ -87,8 +87,15 @@ nav.open .burger i:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
 @keyframes steam{0%,100%{transform:translateY(0);opacity:.4}50%{transform:translateY(-6px);opacity:1}}
 .bob{animation:bob 6s ease-in-out infinite;transform-box:fill-box}
 @keyframes bob{50%{transform:translateY(10px)}}
-#cal rect[fill]{animation:pulse 2s ease-in-out infinite}
-@keyframes pulse{50%{opacity:.45}}
+.hand{animation:tap .28s ease-in-out infinite alternate;transform-box:fill-box}
+.h2{animation-delay:-.14s;animation-duration:.24s}
+@keyframes tap{to{transform:translateY(-4px)}}
+.cur{animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.glw{animation:glw 4s ease-in-out infinite}
+@keyframes glw{50%{opacity:.6}}
+.toast{opacity:0;transform:translateY(10px) scale(.8);transform-box:fill-box;transform-origin:50% 100%;transition:opacity .35s,transform .45s cubic-bezier(.3,1.6,.5,1)}
+.toast.on{opacity:1;transform:none}
 .rv{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s ease}
 .rv.in{opacity:1;transform:none}
 /* borrowed ideas: CTA line, included list, FAQ, floating WhatsApp, footer */
@@ -120,6 +127,20 @@ footer a{color:#fff}
 .rq figcaption{display:flex;flex-direction:column;align-items:center;gap:2px}
 .rq figcaption a{font-weight:800;font-size:19px;color:var(--blue2)}
 .rq figcaption span{color:var(--mute);font-size:15px}
+/* more motion: hero entrance, button shine, nav underline */
+.hero .wrap>div:first-child>*{animation:enter .8s cubic-bezier(.2,.8,.2,1) both}
+.hero .wrap>div:first-child>:nth-child(2){animation-delay:.1s}
+.hero .wrap>div:first-child>:nth-child(3){animation-delay:.2s}
+.hero .wrap>div:first-child>:nth-child(4){animation-delay:.3s}
+.hero .wrap>div:first-child>:nth-child(5){animation-delay:.4s}
+#art{animation:enter 1s .2s cubic-bezier(.2,.8,.2,1) both}
+@keyframes enter{from{opacity:0;transform:translateY(24px)}}
+.btn,.cb{position:relative;overflow:hidden;transition:transform .15s,background .2s,filter .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn::after,.cb::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.55) 50%,transparent 70%);transform:translateX(-120%);pointer-events:none}
+.btn:hover::after,.cb:hover::after{transform:translateX(120%);transition:transform .6s ease}
+@media(min-width:861px){nav a.l:not(.cta){background:linear-gradient(var(--pink),var(--pink)) no-repeat 50% calc(100% - 4px)/0 2px;transition:background-size .25s}
+nav a.l:not(.cta):hover{background-size:calc(100% - 24px) 2px}}
 /* hero */
 .hero{background:var(--blue);color:#fff;overflow-x:clip;min-height:calc(100svh - 64px);display:flex;flex-direction:column;justify-content:center;padding-block:clamp(16px,3vh,40px)}
 .hero>.wrap{width:100%}
