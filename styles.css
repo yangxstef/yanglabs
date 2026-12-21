@@ -327,3 +327,16 @@ main>section.next{border-top:0}
 .cfacts li{border-top-color:var(--warm)}
 footer{background:#090c17}
 nav{background:rgba(12,15,28,.96)}
+/* Home: links to the other pages */
+.go{list-style:none;margin:28px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border-top:1px solid var(--line)}
+.go li{border-bottom:1px solid var(--line)}
+.go li+li{border-left:1px solid var(--line)}
+.go a{display:flex;flex-direction:column;gap:8px;height:100%;padding:24px 24px 26px;color:inherit;text-decoration:none;transition:background .2s}
+.go li:first-child a{padding-left:0}
+.go b{font-family:var(--fd);font-stretch:112.5%;font-size:22px;font-weight:700}
+.go span:not(.arr){color:var(--mute);font-size:16px}
+.go .arr{display:inline-block;color:var(--warm);transition:transform .2s}
+.go a:hover .arr,.go a:focus-visible .arr{transform:translateX(5px)}
+.go a:hover b{color:var(--warm)}
+@media(max-width:900px){.go{grid-template-columns:1fr 1fr}.go li:nth-child(3){border-left:0}.go li:nth-child(3) a{padding-left:0}}
+@media(max-width:560px){.go{grid-template-columns:1fr}.go li+li{border-left:0}.go a{padding:18px 0}}

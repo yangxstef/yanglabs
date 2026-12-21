@@ -213,6 +213,12 @@ if (!document.getElementById('contact')) {
 
 // English / Romanian switch
 const RO = {
+"Want to know more?": "Vrei să afli mai multe?",
+"Each part of the site has its own page. Pick where to go next.": "Fiecare parte a site-ului are pagina ei. Alege unde vrei să mergi.",
+"What I build and how a project goes, step by step.": "Ce construiesc și cum decurge un proiect, pas cu pas.",
+"Sites from 200 EUR, plus answers to common questions.": "Site-uri de la 200 EUR, plus răspunsuri la întrebările frecvente.",
+"My projects, including the full Evan by the Sea story.": "Proiectele mele, inclusiv povestea completă Evan by the Sea.",
+"Who you'll work with, from the first call to launch.": "Cu cine vei lucra, de la prima discuție până la lansare.",
 "I build websites for": "Construiesc site-uri pentru",
 "small businesses.": "afaceri mici.",
 "Client review": "Recenzie de la un client",
