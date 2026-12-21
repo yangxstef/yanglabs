@@ -2,10 +2,10 @@ const svgApt = `<svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice">
 const svgPos = `<svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice"><rect width="320" height="200" fill="#1d3fd6"/><g transform="rotate(-6 110 100)"><rect x="44" y="26" width="130" height="160" rx="6" fill="#fff"/><rect x="56" y="40" width="106" height="66" rx="4" fill="#ffd6ef"/><path d="M56 96 l30-22 l24 14 l22-14 l30 22 v10 h-106z" fill="#ff7cc8"/><rect x="56" y="116" width="90" height="10" rx="3" fill="#111326"/><rect x="56" y="132" width="70" height="7" rx="3" fill="#9aa3cc"/><rect x="56" y="156" width="56" height="18" rx="6" fill="#1d3fd6"/></g><g transform="rotate(5 230 100)"><rect x="170" y="34" width="120" height="150" rx="6" fill="#ff7cc8"/><rect x="182" y="48" width="96" height="12" rx="3" fill="#10237a"/><rect x="182" y="66" width="70" height="8" rx="3" fill="#fff"/><g fill="#fff">${[0,1,2].map(i=>`<rect x="182" y="${90+i*26}" width="96" height="18" rx="4"/>`).join('')}</g></g></svg>`;
 
 const projects = [
- {pic:svgApt, t:"Holiday apartment sites", d:"Booking websites for short-stay apartments: photo galleries, room pages, availability and a simple request-to-book flow that works on any phone.", tags:["Website","Rentals","Mobile first"]},
+ {pic:svgApt, t:"Holiday apartment sites", d:"Booking websites for short-stay apartments: photo galleries, room pages, availability and a simple request-to-book flow that works on any phone.", tags:["Website","Rentals","Mobile first"], link:"https://evanbythesea.ro", host:"evanbythesea.ro"},
  {pic:svgPos, t:"Website offers for guesthouses", d:"Designs pitching ready-made booking sites to accommodation owners, showing what their own site could look like before any code is written.", tags:["Design","Accommodation"]}
 ];
-document.getElementById('projects').innerHTML = projects.map(p=>`<article class="proj"><div class="pic">${p.pic}</div><div class="tx"><h3>${p.t}</h3><p>${p.d}</p><div class="tag">${p.tags.map(t=>`<span>${t}</span>`).join('')}</div></div></article>`).join('');
+document.getElementById('projects').innerHTML = projects.map(p=>`<article class="proj"><div class="pic">${p.pic}</div><div class="tx"><h3>${p.t}</h3><p>${p.d}</p><div class="tag">${p.tags.map(t=>`<span>${t}</span>`).join('')}</div>${p.link?`<a class="visit" href="${p.link}" target="_blank" rel="noopener"><span>See it live</span> <b>${p.host} ↗</b></a>`:''}</div></article>`).join('');
 
 const steps = [
  ["Talk","We go through your business, your customers and what the site has to do. Free, no strings."],
@@ -212,6 +212,8 @@ document.getElementById('yr').textContent = new Date().getFullYear();
 
 // English / Romanian switch
 const RO = {
+"Bucharest, Romania": "București, România",
+"See it live": "Vezi site-ul live",
 "Privacy policy": "Politica de confidențialitate",
 "Last updated: 21 December 2026": "Ultima actualizare: 21 decembrie 2026",
 "Who handles your data": "Cine se ocupă de datele tale",
