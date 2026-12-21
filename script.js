@@ -253,8 +253,6 @@ const RO = {
 "Start a project": "Începe un proiect",
 "Websites": "Site-uri",
 "for shops, salons, rentals": "pentru magazine, saloane, cazări",
-"Online booking": "Rezervări online",
-"right on your website": "direct pe site-ul tău",
 "English & Romanian": "Engleză și română",
 "sites in both": "site-uri în ambele limbi",
 "Recent work": "Proiecte recente",
