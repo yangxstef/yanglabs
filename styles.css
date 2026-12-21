@@ -31,7 +31,7 @@ body{padding-top:64px}
 nav .wrap{display:flex;align-items:center;gap:8px;min-height:64px}
 nav .logo{font-weight:800;font-size:20px;text-decoration:none;margin-right:auto;display:flex;align-items:center;gap:10px;min-height:44px}
 nav .logo i{width:28px;height:28px;border-radius:8px;background:var(--pink);display:grid;place-items:center;font-style:normal;color:var(--deep);font-size:15px}
-.menu{display:flex;align-items:center;gap:4px}
+.menu{display:flex;align-items:center;gap:4px;margin-left:auto}
 nav a.l{text-decoration:none;padding:10px 12px;border-radius:10px;font-weight:500}
 nav a.l:hover{background:rgba(255,255,255,.14)}
 nav a.cta{background:#fff;color:var(--deep);font-weight:700}
@@ -49,6 +49,7 @@ nav.open .burger i:nth-child(2){opacity:0}
 nav.open .burger i:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
 @media(max-width:860px){
  .burger{display:grid}
+ .lang{margin-left:auto}
  .menu{display:none;position:absolute;top:64px;left:0;right:0;flex-direction:column;align-items:stretch;gap:2px;padding:8px max(5vw,16px) 18px;background:var(--blue);box-shadow:0 14px 24px rgba(0,0,0,.25)}
  nav.open .menu{display:flex}
  .menu a.l{padding:14px 12px;font-size:18px}
