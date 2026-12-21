@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stefan, web developer</title>
+<meta name="claude:search" content="Personal portfolio website for Stefan, a freelance web developer who runs yanglabs and builds websites for small businesses. Visitors see a photo of Stefan, a YangLabs title that crumbles into dust falling down the screen as they scroll, an illustrated desk scene, selected projects such as holiday apartment booking sites, a four-step way of working and a contact section. Bold cobalt blue, white and pink, in the style of a one-page developer portfolio.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;700;800&display=swap">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<nav>
+ <div class="wrap">
+  <a class="logo" href="#top"><i>S</i>Stefan</a>
+  <a class="l" href="#work">Work</a>
+  <a class="l" href="#about">About</a>
+  <a class="l" href="#how">How I work</a>
+  <a class="l" href="#services">Services</a>
+  <a class="l cta" href="#contact">Get in touch</a>
+ </div>
+</nav>
+
+<header class="hero band" id="top">
+ <div class="brand"><span>YangLabs</span><canvas id="dust" aria-hidden="true"></canvas></div>
+ <canvas id="fall" aria-hidden="true"></canvas>
+ <div class="wrap">
+  <div>
+   <span class="hi"><img src="images/stefan-avatar.webp" alt="" width="36" height="36">Hi, I'm Stefan</span>
+   <h1>I build websites for small businesses.</h1>
+   <p>I design and code fast, clear sites that help people find you, trust you and book you. I run <b>yanglabs</b>, my web studio, and I work directly with owners from the first sketch to launch day.</p>
+   <div class="btns">
+    <a class="btn p" href="#work">See my work</a>
+    <a class="btn s" href="#contact">Start a project</a>
+   </div>
+   <div class="facts">
+    <div><b>Websites</b>for shops, salons, rentals</div>
+    <div><b>Online booking</b>right on your website</div>
+    <div><b>English &amp; Romanian</b>sites in both</div>
+   </div>
+  </div>
+
+  <!-- Illustration: the desk -->
+  <svg viewBox="0 0 640 470" role="img" aria-label="Illustration of Stefan's desk: a monitor showing a booking website, a lamp, a plant and a coffee mug">
+   <defs>
+    <linearGradient id="wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2f55ff"/><stop offset="1" stop-color="#1d3fd6"/></linearGradient>
+    <linearGradient id="scr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#e8ecff"/></linearGradient>
+    <radialGradient id="glow" cx=".2" cy=".15" r=".8"><stop offset="0" stop-color="#ffe9a8" stop-opacity=".55"/><stop offset="1" stop-color="#ffe9a8" stop-opacity="0"/></radialGradient>
+    <clipPath id="frame"><rect width="640" height="470" rx="24"/></clipPath>
+    <clipPath id="mon"><rect x="150" y="70" width="380" height="236" rx="10"/></clipPath>
+   </defs>
+   <g clip-path="url(#frame)">
+   <rect width="640" height="470" fill="url(#wall)"/>
+   <!-- window far back -->
+   <rect x="400" y="0" width="220" height="150" rx="14" fill="#4a6bff" opacity=".45"/>
+   <circle cx="560" cy="44" r="20" fill="#ffd6ef" opacity=".9"/>
+   <path d="M400 130 q40-30 80-10 t90-12 t50 6 v36 h-220z" fill="#3a5cf0" opacity=".7"/>
+   <!-- lamp glow -->
+   <ellipse cx="160" cy="200" rx="300" ry="230" fill="url(#glow)"/>
+   <!-- desk -->
+   <rect x="0" y="370" width="640" height="100" fill="#10237a"/>
+   <rect x="0" y="362" width="640" height="14" rx="3" fill="#ff7cc8"/>
+   <rect x="0" y="376" width="640" height="10" fill="#0b1650" opacity=".55"/>
+   <!-- monitor stand -->
+   <path d="M318 306 h44 l10 50 h-64z" fill="#c9d2f5"/>
+   <path d="M340 306 h22 l10 50 h-32z" fill="#a9b4e6"/>
+   <rect x="280" y="352" width="120" height="12" rx="6" fill="#e6eaff"/>
+   <!-- monitor -->
+   <rect x="138" y="58" width="404" height="260" rx="18" fill="#0b1650"/>
+   <rect x="138" y="58" width="404" height="6" rx="3" fill="#3a5cf0"/>
+   <g clip-path="url(#mon)">
+    <rect x="150" y="70" width="380" height="236" fill="url(#scr)"/>
+    <rect x="150" y="70" width="380" height="26" fill="#1d3fd6"/>
+    <circle cx="164" cy="83" r="4" fill="#ff7cc8"/><circle cx="178" cy="83" r="4" fill="#fff" opacity=".7"/><circle cx="192" cy="83" r="4" fill="#fff" opacity=".7"/>
+    <rect x="218" y="78" width="160" height="10" rx="5" fill="#fff" opacity=".25"/>
+    <!-- hero image of an apartment -->
+    <rect x="166" y="108" width="186" height="110" rx="8" fill="#ffd6ef"/>
+    <path d="M166 190 l50-38 l40 26 l36-24 l60 44 v20 h-186z" fill="#ff7cc8"/>
+    <rect x="236" y="126" width="38" height="30" rx="3" fill="#fff"/>
+    <rect x="254" y="126" width="2" height="30" fill="#ffd6ef"/>
+    <circle cx="326" cy="128" r="10" fill="#fff"/>
+    <!-- text lines -->
+    <rect x="166" y="230" width="150" height="12" rx="4" fill="#111326"/>
+    <rect x="166" y="250" width="120" height="8" rx="4" fill="#9aa3cc"/>
+    <rect x="166" y="266" width="90" height="26" rx="8" fill="#1d3fd6"/>
+    <!-- calendar -->
+    <rect x="368" y="108" width="146" height="184" rx="10" fill="#fff" stroke="#dfe3f5"/>
+    <rect x="380" y="120" width="70" height="9" rx="4" fill="#111326"/>
+    <g fill="#e3e8ff" id="cal"></g>
+    <rect x="380" y="262" width="122" height="20" rx="6" fill="#ff7cc8"/>
+   </g>
+   <text x="340" y="42" text-anchor="middle" font-family="Archivo, sans-serif" font-weight="700" font-size="15" fill="#ffffff">a booking site, live</text>
+   <path d="M340 48 v8" stroke="#fff" stroke-width="2"/>
+   <!-- lamp -->
+   <rect x="58" y="352" width="70" height="12" rx="6" fill="#e6eaff"/>
+   <path d="M90 352 L72 230 L120 168" stroke="#e6eaff" stroke-width="8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+   <path d="M96 150 l52-20 l18 46 l-70 10z" fill="#ff7cc8"/>
+   <path d="M120 142 l28-12 l18 46 l-30 4z" fill="#e05aa8"/>
+   <circle cx="72" cy="230" r="7" fill="#c9d2f5"/>
+   <!-- plant -->
+   <path d="M30 300 q-26-40 4-80 q10 40-4 80z" fill="#3fbf7f"/>
+   <path d="M36 300 q10-60 46-74 q-6 50-46 74z" fill="#2ea36a"/>
+   <path d="M34 300 q-40-20-34-52 q30 14 34 52z" fill="#56d394"/>
+   <path d="M14 296 h44 l-6 60 h-32z" fill="#ffffff"/>
+   <path d="M38 296 h20 l-6 60 h-14z" fill="#dfe3f5"/>
+   <!-- mug -->
+   <path d="M432 322 h40 v34 a8 8 0 0 1 -8 8 h-24 a8 8 0 0 1 -8 -8z" fill="#ffffff"/>
+   <path d="M456 322 h16 v34 a8 8 0 0 1 -8 8 h-8z" fill="#dfe3f5"/>
+   <path d="M472 330 q14 0 14 12 t-14 12" stroke="#ffffff" stroke-width="5" fill="none"/>
+   <path d="M444 314 q-6-10 0-18 M458 314 q-6-10 0-18" stroke="#ffffff" stroke-opacity=".6" stroke-width="3" fill="none" stroke-linecap="round"/>
+   <!-- keyboard -->
+   <rect x="232" y="384" width="200" height="22" rx="6" fill="#c9d2f5"/>
+   <rect x="232" y="384" width="200" height="6" rx="3" fill="#e6eaff"/>
+   </g>
+   <text x="332" y="440" text-anchor="middle" font-family="Archivo, sans-serif" font-weight="700" font-size="15" fill="#c3ccff">where the sites get made</text>
+  </svg>
+ </div>
+</header>
+
+<section class="band" id="work">
+ <div class="wrap">
+  <h2>Recent work</h2>
+  <p class="lead">A few things I've designed and built lately, from rental booking sites to design proposals.</p>
+  <div class="grid" id="projects"></div>
+ </div>
+</section>
+
+<section class="band" id="about">
+ <div class="wrap about">
+  <img src="images/stefan.webp" alt="Stefan smiling, in a black shirt, outdoors" width="880" height="1100" loading="lazy">
+  <div>
+   <h2>The person behind yanglabs</h2>
+   <p class="lead">I'm Stefan. When you work with yanglabs, you work with me: I'm the one who listens to what your business needs, designs the pages and writes the code.</p>
+   <p>I like building sites for small businesses because the result is easy to see. A clear page, good photos and a simple way to get in touch mean more customers find you and book with you.</p>
+   <p>I build sites in English and Romanian, and I keep things simple to explain, simple to update and quick to load.</p>
+  </div>
+ </div>
+</section>
+
+<section class="band how" id="how">
+ <div class="wrap">
+  <h2>How I work</h2>
+  <p class="lead">You talk to me the whole way through. No account managers, no hand-offs.</p>
+  <div class="steps" id="steps"></div>
+ </div>
+</section>
+
+<section class="band" id="services">
+ <div class="wrap svc">
+  <div>
+   <h2>What I can build for you</h2>
+   <p class="lead">Most of my clients are small businesses that need a site that looks good, loads fast and actually brings in bookings or messages.</p>
+   <p>Every site I hand over works on phones first, is easy for you to update, and is set up so Google can find it.</p>
+  </div>
+  <ul id="svc"></ul>
+ </div>
+</section>
+
+<section class="band contact" id="contact">
+ <div class="wrap">
+  <div>
+   <h2>Have a project in mind?</h2>
+   <p>Tell me what your business does and what you want the site to do. I'll reply with ideas, a timeline and a price.</p>
+  </div>
+  <div class="card">
+   <a href="https://github.com/yangxstef">GitHub <span>github.com/yangxstef</span></a>
+   <a href="#contact">Email <span>your-email@example.com</span></a>
+   <a href="#contact">Phone or WhatsApp <span>+40 555 000 000</span></a>
+   <div class="note">Email and phone are placeholders until you add your real ones.</div>
+  </div>
+ </div>
+</section>
+
+<footer class="band">
+ <div class="wrap">
+  <span>Stefan · yanglabs</span>
+  <span>Websites for small businesses</span>
+ </div>
+</footer>
+
+<script type="module" src="/script.js"></script>
+</body>
+</html>
