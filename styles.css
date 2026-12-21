@@ -184,7 +184,7 @@ nav a.l:not(.cta):hover{background-size:calc(100% - 24px) 2px}}
 /* steps */
 .how{background:var(--deep);color:#fff}
 .how .lead{color:#c3ccff}
-.how-track{height:calc(4 * 100svh)}
+.how-track{height:calc(100svh - 64px + 4 * 140px)}
 .how-pin{position:sticky;top:64px;height:calc(100svh - 64px);display:flex;align-items:center;padding-block:clamp(16px,3vh,40px)}
 .how-grid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,4vw,64px);align-items:center;width:100%}
 .how h2{font-size:clamp(28px,min(4vw,6vh),46px)}
