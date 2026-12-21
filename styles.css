@@ -61,7 +61,7 @@ nav.open .burger i:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
  .btns,.facts{justify-content:center}
  .facts{text-align:center}
  .about{text-align:center}.about img{justify-self:center}
- .contact .card a{text-align:left}
+ .contact .card{width:100%}
 }
 /* hero */
 .hero{background:var(--blue);color:#fff;overflow-x:clip;min-height:calc(100svh - 64px);display:flex;flex-direction:column;justify-content:center;padding-block:clamp(16px,3vh,40px)}
@@ -165,9 +165,12 @@ nav.open .burger i:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
 @media(max-width:820px){.contact .wrap{grid-template-columns:minmax(0,1fr)}}
 .contact p{font-size:19px}
 .card{background:#fff;color:#111326;border-radius:20px;padding:24px;display:grid;gap:14px}
-.card a{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:52px;padding:0 18px;border-radius:12px;background:#f2f4ff;text-decoration:none;font-weight:700}
-.card a:hover{background:#e3e8ff}
-.card a span{color:#4b5070;font-weight:500;font-size:15px;overflow-wrap:anywhere;text-align:right}
+.cb{display:flex;align-items:center;justify-content:center;gap:12px;min-height:60px;padding:0 22px;border-radius:14px;text-decoration:none;font-weight:700;font-size:18px;transition:transform .15s,filter .15s}
+.cb:hover{transform:translateY(-2px);filter:brightness(1.08)}
+.cb svg{width:24px;height:24px;flex:none}
+.cb.call{background:#1d3fd6;color:#fff}
+.cb.wa{background:#25d366;color:#0b2e17}
+.cb.mail{background:#fff;color:#111326;border:2px solid #111326}
 .note{font-size:14px;color:#4a2a55;margin-top:4px}
 footer{background:var(--blue);color:#dfe5ff;font-size:15px}
 footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}

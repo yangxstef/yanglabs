@@ -129,6 +129,9 @@ addEventListener('resize', () => { const w = cv.parentElement.clientWidth + 'x' 
 (document.fonts ? document.fonts.load('800 100px Archivo') : Promise.resolve()).catch(() => {}).then(() => ro.observe(cv.parentElement));
 // English / Romanian switch
 const RO = {
+"Call me": "Sună-mă",
+"Message on WhatsApp": "Scrie-mi pe WhatsApp",
+"Send an email": "Trimite un email",
 "Work": "Proiecte",
 "About": "Despre",
 "How I work": "Cum lucrez",
@@ -216,6 +219,19 @@ const RO = {
 "Stefan, web developer": "Stefan, dezvoltator web"
 };
 const ATTRS = ['alt', 'aria-label'];
+// Ready-made messages for the WhatsApp and email buttons
+const MSG = {
+ en: {
+  wa: "Hi Stefan! I found you on yanglabs.ro and I'd like a website for my business. Can we talk?",
+  subject: "Website for my business",
+  body: "Hi Stefan,\n\nI'd like a website for my business.\n\nBusiness name:\nWhat we do:\nWhat the site should do:\nWhen I'd like it ready:\n\nThanks,\n"
+ },
+ ro: {
+  wa: "Salut Stefan! Te-am găsit pe yanglabs.ro și aș vrea un site pentru afacerea mea. Putem vorbi?",
+  subject: "Site pentru afacerea mea",
+  body: "Salut Stefan,\n\nAș vrea un site pentru afacerea mea.\n\nNumele afacerii:\nCe facem:\nCe ar trebui să facă site-ul:\nCând aș vrea să fie gata:\n\nMulțumesc,\n"
+ }
+};
 function translate(lang) {
  const tw = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
  let n;
@@ -231,6 +247,9 @@ function translate(lang) {
   el.setAttribute(a, lang === 'ro' ? RO[el.dataset[k]] : el.dataset[k]);
  }
  document.documentElement.lang = lang;
+ const M = MSG[lang];
+ document.getElementById('cWa').href = 'https://wa.me/40799029358?text=' + encodeURIComponent(M.wa);
+ document.getElementById('cMail').href = 'mailto:contact@yanglabs.ro?subject=' + encodeURIComponent(M.subject) + '&body=' + encodeURIComponent(M.body);
  document.title = lang === 'ro' ? RO['Stefan, web developer'] : 'Stefan, web developer';
  langBtn.setAttribute('aria-checked', lang === 'ro' ? 'true' : 'false');
 }
