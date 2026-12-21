@@ -1,11 +1,14 @@
 const svgPos = `<svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="320" height="200" fill="#12151c"/><rect x="20" y="20" width="280" height="180" rx="8" fill="#171a22" stroke="#262b36"/><circle cx="36" cy="34" r="3" fill="#3a404e"/><circle cx="47" cy="34" r="3" fill="#3a404e"/><circle cx="58" cy="34" r="3" fill="#3a404e"/><rect x="74" y="27" width="150" height="14" rx="4" fill="#0f1218"/><text x="82" y="37.5" font-family="ui-monospace,Consolas,monospace" font-size="9" fill="#9aa0b2">guesthouse-proposal</text><rect x="36" y="56" width="124" height="74" rx="4" fill="#232733"/><rect x="172" y="60" width="110" height="10" rx="3" fill="#2c3240"/><rect x="172" y="78" width="90" height="7" rx="3" fill="#262b36"/><rect x="172" y="91" width="100" height="7" rx="3" fill="#262b36"/><rect x="172" y="110" width="56" height="18" rx="4" fill="#3a404e"/><rect x="36" y="144" width="74" height="40" rx="4" fill="#20242e"/><rect x="122" y="144" width="74" height="40" rx="4" fill="#20242e"/><rect x="208" y="144" width="74" height="40" rx="4" fill="#20242e"/></svg>`;
 
 const projects = [
- {pic:`<img src="/images/work/evan-desktop-720.webp" srcset="/images/work/evan-desktop-720.webp 720w, /images/work/evan-desktop.webp 1200w" sizes="(max-width: 820px) 92vw, 680px" alt="The evanbythesea.ro home page" width="1200" height="750" loading="lazy" decoding="async">`, t:"Evan by the Sea", d:"Website for two sea-view holiday apartments in Costinești: apartment pages, free dates synced with Airbnb and Booking.com, guest reviews and direct contact by WhatsApp, phone or email.", tags:["Website","Rentals","Costinești"], link:"https://evanbythesea.ro", host:"evanbythesea.ro", story:"/work/evanbythesea/"},
+ {pic:`<img src="/images/work/evan-desktop-720.webp" srcset="/images/work/evan-desktop-720.webp 720w, /images/work/evan-desktop.webp 1200w" sizes="(max-width: 820px) 92vw, 680px" alt="The evanbythesea.ro home page" width="1200" height="750" loading="lazy" decoding="async">`, t:"Evan by the Sea", d:"Website for two sea-view holiday apartments in Costinești.", tags:["Website","Rentals","Costinești"], link:"https://evanbythesea.ro", host:"evanbythesea.ro", story:"/work/evanbythesea/"},
  {pic:svgPos, t:"Guesthouse website proposals", d:"Design mockups for guesthouse owners, so they can see what their own site would look like before any code is written.", tags:["Design","Accommodation"]}
 ];
 const projEl = document.getElementById('projects');
-if (projEl) projEl.innerHTML = projects.map(p=>`<article class="proj"><div class="pic">${p.pic}</div><div class="tx"><h3>${p.t}</h3><p>${p.d}</p><p class="tag">${p.tags.join(' · ')}</p>${p.story?`<a class="visit story" href="${p.story}"><span>Read the project story</span> <b>→</b></a>`:''}${p.link?`<a class="visit" href="${p.link}" target="_blank" rel="noopener"><span>See it live</span> <b>${p.host} ↗</b></a>`:''}</div></article>`).join('');
+if (projEl) projEl.innerHTML = projects.map(p => {
+ const inner = `<div class="pic">${p.pic}</div><div class="tx"><h3>${p.t}${p.story ? ' <span class="arr" aria-hidden="true">→</span>' : ''}</h3><p>${p.d}</p><p class="tag">${p.tags.join(' · ')}</p></div>`;
+ return `<article class="proj">${p.story ? `<a class="pl" href="${p.story}">${inner}</a>` : inner}</article>`;
+}).join('');
 
 const steps = [
  ["Talk","We go through your business, your customers and what the site has to do. The first call is free."],
@@ -210,7 +213,7 @@ if (!document.getElementById('contact')) {
 
 // English / Romanian switch
 const RO = {
-"Website for two sea-view holiday apartments in Costinești: apartment pages, free dates synced with Airbnb and Booking.com, guest reviews and direct contact by WhatsApp, phone or email.": "Site pentru două apartamente de vacanță cu vedere la mare în Costinești: pagini pentru apartamente, zile libere sincronizate cu Airbnb și Booking.com, recenzii de la oaspeți și contact direct pe WhatsApp, telefon sau email.",
+"Website for two sea-view holiday apartments in Costinești.": "Site pentru două apartamente de vacanță cu vedere la mare în Costinești.",
 "Calendar sync with Airbnb and Booking.com": "Sincronizare calendar cu Airbnb și Booking.com",
 "Your availability calendar stays in sync with Airbnb and Booking.com, so guests see the real free days on your site.": "Calendarul de disponibilitate rămâne sincronizat cu Airbnb și Booking.com, așa că oaspeții văd pe site zilele libere reale.",
 "Each apartment has its own page with photos, size, beds and the full list of what's in it. An availability page shows the free days for each apartment, synced with the Airbnb and Booking.com calendars, and every page ends with a way to call, write on WhatsApp or send an email.": "Fiecare apartament are pagina lui, cu poze, suprafață, paturi și lista completă cu ce găsești în el. O pagină de disponibilitate arată zilele libere pentru fiecare apartament, sincronizate cu calendarele Airbnb și Booking.com, iar fiecare pagină se termină cu un mod de a suna, a scrie pe WhatsApp sau a trimite un email.",
@@ -224,11 +227,7 @@ const RO = {
 "Living and dining area in Voyage": "Zona de living și de masă din Voyage",
 "Kitchen and living area in Escape": "Bucătăria și livingul din Escape",
 "The Costinești shipwreck and the beach": "Epava din Costinești și plaja",
-"Website for two sea-view holiday apartments in Costinești: apartment pages, free dates synced with Airbnb and Booking.com, guest reviews and direct contact by WhatsApp, phone or email.": "Site pentru două apartamente de vacanță cu vedere la mare în Costinești: pagini pentru apartamente, zile libere, recenzii de la oaspeți și contact direct pe WhatsApp, telefon sau email.",
 "The evanbythesea.ro home page": "Pagina principală evanbythesea.ro",
-"Read the project story": "Citește povestea proiectului",
-"Want to see how a project goes?": "Vrei să vezi cum decurge un proiect?",
-"Read the Evan by the Sea story": "Citește povestea Evan by the Sea",
 "Tell me what your business does and I'll reply with ideas, a timeline and a price.": "Spune-mi cu ce se ocupă afacerea ta și îți răspund cu idei, un termen și un preț.",
 "Sites and designs I've made for small businesses. Each one is built to work on phones first.": "Site-uri și machete pe care le-am făcut pentru afaceri mici. Fiecare e gândit întâi pentru telefon.",
 "What I build for small businesses, and how a project goes from the first call to launch.": "Ce construiesc pentru afaceri mici și cum ajunge un proiect de la prima discuție la lansare.",
@@ -277,7 +276,6 @@ const RO = {
 "The evanbythesea.ro home page on a phone": "Pagina principală evanbythesea.ro pe telefon",
 "YangLabs home": "YangLabs, pagina principală",
 "Bucharest, Romania": "București, România",
-"See it live": "Vezi site-ul live",
 "Privacy policy": "Politica de confidențialitate",
 "Last updated: 21 December 2026": "Ultima actualizare: 21 decembrie 2026",
 "Who handles your data": "Cine se ocupă de datele tale",
